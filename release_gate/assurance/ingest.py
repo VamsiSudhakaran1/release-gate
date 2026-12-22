@@ -2474,17 +2474,20 @@ def compose_inputs(primary: str | Path, evidence: Sequence[str | Path], *,
     rows: List[Any] = []
     read: List[str] = []
     for path in [primary] + _evidence_files(evidence, primary):
+        # One spelling on every platform: the name is in the bytes the subject
+        # digest covers, so `evidence\\evals.json` would name a different case.
+        shown = path.as_posix()
         doc = load_input(path)
         detection = detect_document(doc, filename=path.name, producers=producers)
         if is_signed_envelope(doc):
-            rows.append({"record_type": "signed_export", "source": str(path),
+            rows.append({"record_type": "signed_export", "source": shown,
                          "envelope": doc})
         elif detection.kind is InputKind.ASSURANCE_ENVELOPE and isinstance(doc, list):
             rows.extend(doc)
         else:
-            rows.append({"record_type": "producer_export", "source": str(path),
+            rows.append({"record_type": "producer_export", "source": shown,
                          "document": doc})
-        read.append(str(path))
+        read.append(shown)
     content = "".join(json.dumps(r, sort_keys=True, separators=(",", ":"),
                                  ensure_ascii=False) + "\n" for r in rows).encode("utf-8")
     return rows, content, tuple(read)

@@ -199,6 +199,19 @@ class TestReproducible:
             pytest.skip("not a git checkout")
         assert [line.rsplit(": ", 1)[1] for line in said] == ["lf", "lf"]
 
+    def test_a_file_is_named_the_same_on_windows(self, monkeypatch):
+        """The name is in the bytes the digest covers. `\\` made it another case."""
+        from pathlib import PurePosixPath, PureWindowsPath
+
+        from release_gate.assurance import ingest
+        monkeypatch.setattr(ingest, "load_input", lambda path: {"schema": "x/1"})
+        composed = []
+        for flavour in (PurePosixPath, PureWindowsPath):
+            monkeypatch.setattr(ingest, "_evidence_files", lambda *_, kind=flavour: [
+                kind("evidence") / "evals.json"])
+            composed.append(ingest.compose_inputs("release.jsonl", ["evidence"]))
+        assert composed[0] == composed[1]
+
     def test_what_the_page_shows_is_in_the_report(self, results):
         for result in results.values():
             report = result["report"]

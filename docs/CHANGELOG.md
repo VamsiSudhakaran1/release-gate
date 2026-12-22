@@ -19,6 +19,9 @@ All notable changes to release-gate will be documented in this file.
   check that states no time was given the time it was read. That time no longer
   enters the digest, so the same files give the same digest. Digests of cases
   with failed checks differ from those of 0.13.0.
+- **Fixed: the same submission had another `case_digest` on Windows.** Evidence
+  file names went into the case with backslashes there. They are now written with
+  forward slashes everywhere, which changes nothing on Linux or macOS.
 
 ## [0.13.0] — 2026-10-11
 
