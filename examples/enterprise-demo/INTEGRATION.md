@@ -32,7 +32,7 @@ bears on. `state` says which release it was run against.
 ## In CI
 
 ```yaml
-- uses: VamsiSudhakaran1/release-gate@v0.13.0
+- uses: VamsiSudhakaran1/release-gate@v0.14.0
   id: admit
   with:
     command: assure

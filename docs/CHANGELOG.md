@@ -4,6 +4,10 @@ All notable changes to release-gate will be documented in this file.
 
 ## [Unreleased]
 
+## [0.14.0] — 2026-12-22
+
+### 🧪 An enterprise demo, and five fixes to `assure` with real evidence
+
 - **Enterprise demo.** `python -m release_gate.demos.enterprise`, and
   `/enterprise-demo` on the site. A refunds agent runs in a sandbox against a
   mock ledger, and its release is decided BLOCK, then HOLD, then PROMOTE under

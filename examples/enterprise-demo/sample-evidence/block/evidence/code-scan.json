@@ -41,7 +41,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "provenance": "DECLARED",
@@ -50,7 +50,7 @@
     "supports": [],
     "assumptions": [],
     "supporting_evidence": [
-      "ev_76a0dcf957723a59"
+      "ev_0cd251b637c21fb9"
     ],
     "contradicting_evidence": [],
     "verification_attempts": [],
@@ -77,7 +77,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "provenance": "DECLARED",
@@ -86,7 +86,7 @@
     "supports": [],
     "assumptions": [],
     "supporting_evidence": [
-      "ev_52043b1d6ed0973c"
+      "ev_168e6825cc6307a8"
     ],
     "contradicting_evidence": [],
     "verification_attempts": [],
@@ -114,7 +114,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "provenance": "DECLARED",
@@ -123,7 +123,7 @@
     "supports": [],
     "assumptions": [],
     "supporting_evidence": [
-      "ev_1ffff0dd0e30c0a9"
+      "ev_b561cfeb8dd5e7f4"
     ],
     "contradicting_evidence": [],
     "verification_attempts": [],
@@ -151,7 +151,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "provenance": "DECLARED",
@@ -160,7 +160,7 @@
     "supports": [],
     "assumptions": [],
     "supporting_evidence": [
-      "ev_1cbf8eff9669ea12"
+      "ev_31e34894760d574b"
     ],
     "contradicting_evidence": [],
     "verification_attempts": [],
@@ -188,7 +188,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "provenance": "DECLARED",
@@ -197,7 +197,7 @@
     "supports": [],
     "assumptions": [],
     "supporting_evidence": [
-      "ev_d2cf9aadb1c68277"
+      "ev_cb88541d38cf266b"
     ],
     "contradicting_evidence": [],
     "verification_attempts": [],
@@ -225,7 +225,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "provenance": "DECLARED",
@@ -234,7 +234,7 @@
     "supports": [],
     "assumptions": [],
     "supporting_evidence": [
-      "ev_e619917b63337221"
+      "ev_09ae4201f11b03ab"
     ],
     "contradicting_evidence": [],
     "verification_attempts": [],
@@ -262,7 +262,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "provenance": "DECLARED",
@@ -271,7 +271,7 @@
     "supports": [],
     "assumptions": [],
     "supporting_evidence": [
-      "ev_7e8bc037c798045f"
+      "ev_bf157109a81458e8"
     ],
     "contradicting_evidence": [],
     "verification_attempts": [],
@@ -299,7 +299,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "provenance": "DECLARED",
@@ -308,7 +308,7 @@
     "supports": [],
     "assumptions": [],
     "supporting_evidence": [
-      "ev_fdc7d97ee6def9e2"
+      "ev_f5c460a265869cad"
     ],
     "contradicting_evidence": [],
     "verification_attempts": [],
@@ -336,7 +336,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "provenance": "DECLARED",
@@ -345,7 +345,7 @@
     "supports": [],
     "assumptions": [],
     "supporting_evidence": [
-      "ev_ea59ccebbcca179d"
+      "ev_ba4cc21747974b7f"
     ],
     "contradicting_evidence": [],
     "verification_attempts": [],
@@ -373,7 +373,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "provenance": "DECLARED",
@@ -404,8 +404,8 @@
   },
   {
     "record_type": "evidence",
-    "evidence_id": "ev_76a0dcf957723a59",
-    "record_id": "ev_76a0dcf957723a59",
+    "evidence_id": "ev_0cd251b637c21fb9",
+    "record_id": "ev_0cd251b637c21fb9",
     "trust_status": "NOT_ESTABLISHED",
     "trust": null,
     "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
@@ -419,7 +419,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "timestamp": "2026-12-01T09:00:00Z",
@@ -463,7 +463,7 @@
       "coverage_semantics": "SCOPED_TO_TARGETS",
       "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
       "provenance_recorded": true,
-      "scanner_version": "0.13.0",
+      "scanner_version": "0.14.0",
       "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
       "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
       "binding": "SCANNED_FILES",
@@ -479,8 +479,8 @@
   },
   {
     "record_type": "evidence",
-    "evidence_id": "ev_52043b1d6ed0973c",
-    "record_id": "ev_52043b1d6ed0973c",
+    "evidence_id": "ev_168e6825cc6307a8",
+    "record_id": "ev_168e6825cc6307a8",
     "trust_status": "NOT_ESTABLISHED",
     "trust": null,
     "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
@@ -494,7 +494,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "timestamp": "2026-12-01T09:00:00Z",
@@ -539,7 +539,7 @@
       "coverage_semantics": "SCOPED_TO_TARGETS",
       "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
       "provenance_recorded": true,
-      "scanner_version": "0.13.0",
+      "scanner_version": "0.14.0",
       "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
       "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
       "binding": "SCANNED_FILES",
@@ -555,8 +555,8 @@
   },
   {
     "record_type": "evidence",
-    "evidence_id": "ev_1ffff0dd0e30c0a9",
-    "record_id": "ev_1ffff0dd0e30c0a9",
+    "evidence_id": "ev_b561cfeb8dd5e7f4",
+    "record_id": "ev_b561cfeb8dd5e7f4",
     "trust_status": "NOT_ESTABLISHED",
     "trust": null,
     "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
@@ -570,7 +570,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "timestamp": "2026-12-01T09:00:00Z",
@@ -615,7 +615,7 @@
       "coverage_semantics": "SCOPED_TO_TARGETS",
       "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
       "provenance_recorded": true,
-      "scanner_version": "0.13.0",
+      "scanner_version": "0.14.0",
       "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
       "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
       "binding": "SCANNED_FILES",
@@ -631,8 +631,8 @@
   },
   {
     "record_type": "evidence",
-    "evidence_id": "ev_1cbf8eff9669ea12",
-    "record_id": "ev_1cbf8eff9669ea12",
+    "evidence_id": "ev_31e34894760d574b",
+    "record_id": "ev_31e34894760d574b",
     "trust_status": "NOT_ESTABLISHED",
     "trust": null,
     "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
@@ -646,7 +646,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "timestamp": "2026-12-01T09:00:00Z",
@@ -691,7 +691,7 @@
       "coverage_semantics": "SCOPED_TO_TARGETS",
       "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
       "provenance_recorded": true,
-      "scanner_version": "0.13.0",
+      "scanner_version": "0.14.0",
       "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
       "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
       "binding": "SCANNED_FILES",
@@ -707,8 +707,8 @@
   },
   {
     "record_type": "evidence",
-    "evidence_id": "ev_d2cf9aadb1c68277",
-    "record_id": "ev_d2cf9aadb1c68277",
+    "evidence_id": "ev_cb88541d38cf266b",
+    "record_id": "ev_cb88541d38cf266b",
     "trust_status": "NOT_ESTABLISHED",
     "trust": null,
     "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
@@ -722,7 +722,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "timestamp": "2026-12-01T09:00:00Z",
@@ -767,7 +767,7 @@
       "coverage_semantics": "SCOPED_TO_TARGETS",
       "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
       "provenance_recorded": true,
-      "scanner_version": "0.13.0",
+      "scanner_version": "0.14.0",
       "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
       "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
       "binding": "SCANNED_FILES",
@@ -783,8 +783,8 @@
   },
   {
     "record_type": "evidence",
-    "evidence_id": "ev_e619917b63337221",
-    "record_id": "ev_e619917b63337221",
+    "evidence_id": "ev_09ae4201f11b03ab",
+    "record_id": "ev_09ae4201f11b03ab",
     "trust_status": "NOT_ESTABLISHED",
     "trust": null,
     "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
@@ -798,7 +798,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "timestamp": "2026-12-01T09:00:00Z",
@@ -843,7 +843,7 @@
       "coverage_semantics": "SCOPED_TO_TARGETS",
       "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
       "provenance_recorded": true,
-      "scanner_version": "0.13.0",
+      "scanner_version": "0.14.0",
       "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
       "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
       "binding": "SCANNED_FILES",
@@ -859,8 +859,8 @@
   },
   {
     "record_type": "evidence",
-    "evidence_id": "ev_7e8bc037c798045f",
-    "record_id": "ev_7e8bc037c798045f",
+    "evidence_id": "ev_bf157109a81458e8",
+    "record_id": "ev_bf157109a81458e8",
     "trust_status": "NOT_ESTABLISHED",
     "trust": null,
     "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
@@ -874,7 +874,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "timestamp": "2026-12-01T09:00:00Z",
@@ -919,7 +919,7 @@
       "coverage_semantics": "SCOPED_TO_TARGETS",
       "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
       "provenance_recorded": true,
-      "scanner_version": "0.13.0",
+      "scanner_version": "0.14.0",
       "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
       "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
       "binding": "SCANNED_FILES",
@@ -935,8 +935,8 @@
   },
   {
     "record_type": "evidence",
-    "evidence_id": "ev_fdc7d97ee6def9e2",
-    "record_id": "ev_fdc7d97ee6def9e2",
+    "evidence_id": "ev_f5c460a265869cad",
+    "record_id": "ev_f5c460a265869cad",
     "trust_status": "NOT_ESTABLISHED",
     "trust": null,
     "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
@@ -950,7 +950,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "timestamp": "2026-12-01T09:00:00Z",
@@ -995,7 +995,7 @@
       "coverage_semantics": "SCOPED_TO_TARGETS",
       "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
       "provenance_recorded": true,
-      "scanner_version": "0.13.0",
+      "scanner_version": "0.14.0",
       "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
       "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
       "binding": "SCANNED_FILES",
@@ -1011,8 +1011,8 @@
   },
   {
     "record_type": "evidence",
-    "evidence_id": "ev_ea59ccebbcca179d",
-    "record_id": "ev_ea59ccebbcca179d",
+    "evidence_id": "ev_ba4cc21747974b7f",
+    "record_id": "ev_ba4cc21747974b7f",
     "trust_status": "NOT_ESTABLISHED",
     "trust": null,
     "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
@@ -1026,7 +1026,7 @@
       "kind": "release_gate",
       "identity_basis": "in-process",
       "model": null,
-      "version": "0.13.0",
+      "version": "0.14.0",
       "attested_by": null
     },
     "timestamp": "2026-12-01T09:00:00Z",
@@ -1071,7 +1071,7 @@
       "coverage_semantics": "SCOPED_TO_TARGETS",
       "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
       "provenance_recorded": true,
-      "scanner_version": "0.13.0",
+      "scanner_version": "0.14.0",
       "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
       "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
       "binding": "SCANNED_FILES",
