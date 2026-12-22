@@ -141,3 +141,74 @@ class TestWhatIsStillRefused:
             normalise(rows, detect_document(rows, filename="s"), source="s",
                       content=json.dumps(rows).encode()), source_name="s")
         assert "RG-DRIFT-002" in _rules(outcome)
+
+
+# ── one large file ───────────────────────────────────────────────────────────
+
+def _promptfoo(cases):
+    return {"evalId": "e", "results": {"version": 3, "stats": {
+        "successes": cases, "failures": 0}, "results": [
+            {"id": f"r{n}", "success": True, "score": 1, "vars": {"q": "x"}, "promptIdx": 0,
+             "testIdx": n, "response": {"output": "ok", "tokenUsage": {"total": 1}},
+             "gradingResult": {"pass": True, "score": 1, "reason": "ok"},
+             "testCase": {"description": f"t{n}", "vars": {"q": "x"}}}
+            for n in range(cases)]}}
+
+
+class TestALargeFileOfManyCases:
+    """4,096 keys is a bound on one record. A tool's file holds many records, and was
+    refused whole at 300 promptfoo cases with `--evidence`, though never on its own."""
+
+    @pytest.mark.parametrize("document", [_evals(1200), _promptfoo(400)],
+                             ids=["eval/1", "promptfoo"])
+    def test_every_case_is_read_as_it_is_from_the_file_alone(self, release, document):
+        path = release(1) / "evidence" / "evals.json"
+        path.write_text(json.dumps(document))
+        alone = assure(str(path)).normalisation
+        composed = assure("release.jsonl", evidence=["evidence"]).normalisation
+        assert not composed.skipped
+        assert len(composed.evidence) == len(alone.evidence) > 400
+
+    def test_one_failure_among_many_cases_blocks(self, tmp_path):
+        """The point of reading the file: what it says can count against a release."""
+        from release_gate.demos.enterprise import pipeline
+        workspace = pipeline.build_workspace(tmp_path, pipeline.Settings("r2"))
+        document = json.loads(workspace.files["evidence/evals.json"])
+        case = document["cases"][0]
+        document.update(run_id="large", producer={"id": "another-harness"}, summary={
+            "passed": 1199, "failed": 1, "total": 1200}, cases=[
+                {**case, "id": f"big-{n}", "outcome": "failed" if n == 700 else "passed"}
+                for n in range(1200)])
+        (tmp_path / "evidence" / "large.json").write_text(json.dumps(document))
+        assert pipeline.decide(workspace).admission.decision.value == "BLOCK"
+
+    def _refusal(self, row):
+        rows = [CLAIM, row]
+        found = normalise(rows, detect_document(rows, filename="s"), source="s",
+                          content=json.dumps(rows).encode())
+        return " ".join(found.skipped)
+
+    def _export(self, document):
+        return {"record_type": "producer_export", "source": "e", "document": document}
+
+    def test_one_oversized_case_is_still_refused(self):
+        document = _evals(3)
+        document["cases"][1]["metadata"] = {f"k{n}": n for n in range(5000)}
+        assert "more than 4096 keys in one record" in self._refusal(self._export(document))
+
+    def test_the_file_has_a_bound_of_its_own(self, monkeypatch):
+        from release_gate.assurance import ingest
+        monkeypatch.setattr(ingest, "MAX_EXPORT_KEYS", 1000)
+        assert "more than 1000 keys in one file" in self._refusal(self._export(_evals(400)))
+
+    def test_nesting_lists_does_not_escape_the_file_bound(self, monkeypatch):
+        from release_gate.assurance import ingest
+        monkeypatch.setattr(ingest, "MAX_EXPORT_KEYS", 1000)
+        document = _evals(1)
+        document["cases"][0]["more"] = [{"a": [{"b": n} for n in range(20)]} for _ in range(60)]
+        assert "keys in one file" in self._refusal(self._export(document))
+
+    def test_any_other_record_keeps_the_bound_it_had(self):
+        row = {"record_type": "evidence", "evidence_id": "e", "kind": "TEST_RESULT",
+               "content": {"cases": [{f"k{n}": n} for n in range(5000)]}}
+        assert "more than 4096 keys in one record" in self._refusal(row)

@@ -6378,7 +6378,9 @@ guard underneath because "unreachable" is a claim about code rather than about
 every input somebody will send.
 
 **A 20 MB field was accepted and retained in the case.** Now refused before
-parsing, along with records nested past 64 or carrying more than 4,096 keys.
+parsing, along with records nested past 64 or carrying more than 4,096 keys. A
+`producer_export` carries a tool's whole file, so there the key bound is on each
+object in the document's lists, with 1,000,000 for the document.
 Every bound is a *skip* with a note, never an exception and never a silent drop:
 a bound that quietly discards a record is itself evidence omission, which is the
 threat Invariant 13 names and the defect §10ak found.

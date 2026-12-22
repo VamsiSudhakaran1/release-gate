@@ -194,8 +194,7 @@ def run_release(release: str, *, extra_evals: int = 0) -> ReleaseRun:
         "evidence/approval.json": _json(ev.approval(release)),
         "traces/canary.json": trace_bytes,
     }
-    # Extra cases arrive in shards, as a parallel CI job writes them: Release-Gate
-    # bounds how much one record may hold, and a file is read as one record.
+    # Extra cases arrive in shards, as a parallel CI job writes them.
     for shard, start in enumerate(range(0, len(added), EVAL_SHARD), 1):
         files[extra_evals_file(shard)] = _json(
             ev.eval_document(release, added[start:start + EVAL_SHARD], run=f"extra-{shard}"))

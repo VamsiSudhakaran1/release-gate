@@ -18,6 +18,11 @@ All notable changes to release-gate will be documented in this file.
   and compares the digest. A file changed in between blocks. Records with no
   file behind them, such as a session's, still hold above 64 KB. Digests of
   smaller submissions are unchanged.
+- **Fixed: a large eval file was refused whole with `--evidence`.** The bound of
+  4,096 keys for one record was applied to the entire file, so a promptfoo export
+  of 300 cases went unread and the release held. It now applies to each entry in
+  the file, with a bound of 1,000,000 keys for the file. The same file passed on
+  its own was always read. Other records keep the bound they had.
 - **Fixed: `assure` crashed when one tool reported two failures of one claim.**
   Two failed eval cases against the same claim stopped it with "duplicate
   record_id", so a badly failing release got an error instead of a BLOCK. Each

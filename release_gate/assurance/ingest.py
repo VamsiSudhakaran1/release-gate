@@ -1634,33 +1634,50 @@ def _build_evidence(payload: Mapping[str, Any], *, source: str, producer: Produc
 MAX_RECORD_DEPTH = 64
 MAX_FIELD_CHARS = 1_048_576          # 1 MiB of text in any single field
 MAX_RECORD_KEYS = 4_096
+#: A `producer_export` row carries a tool's whole file, which holds many records.
+#: Each object in one of its lists has the per-record bound; this bounds the file.
+MAX_EXPORT_KEYS = 1_000_000
 
 
 def _exceeds_bounds(row: Mapping[str, Any]) -> str:
     """The first bound this record breaks, named, or an empty string.
 
+    A record may hold `MAX_RECORD_KEYS` keys. In a `producer_export` the records
+    are the entries of the document's lists (an eval's cases, a scan's results),
+    so each of those is counted on its own: a file is not refused for how many
+    cases it reports, and an oversized case is.
+
     Iterative rather than recursive on purpose: a depth check that recursed
     would hit the very stack limit it exists to prevent, which is the kind of
     guard that only works on inputs that did not need it.
     """
-    stack: List[Tuple[Any, int]] = [(row, 0)]
-    keys = 0
+    export = row.get("record_type") == "producer_export"
+    counts = [0]                         # keys so far, for each record in the row
+    total = 0
+    stack: List[Tuple[Any, int, int]] = [(row, 0, 0)]
     while stack:
-        value, depth = stack.pop()
+        value, depth, record = stack.pop()
         if depth > MAX_RECORD_DEPTH:
             return (f"nested deeper than {MAX_RECORD_DEPTH}; a record this deep "
                     "exhausts the stack in canonicalisation rather than parsing")
         if isinstance(value, Mapping):
-            keys += len(value)
-            if keys > MAX_RECORD_KEYS:
+            counts[record] += len(value)
+            total += len(value)
+            if counts[record] > MAX_RECORD_KEYS:
                 return f"more than {MAX_RECORD_KEYS} keys in one record"
+            if total > MAX_EXPORT_KEYS:
+                return f"more than {MAX_EXPORT_KEYS} keys in one file"
             for key, item in value.items():
                 if isinstance(key, str) and len(key) > MAX_FIELD_CHARS:
                     return f"a key longer than {MAX_FIELD_CHARS} characters"
-                stack.append((item, depth + 1))
+                stack.append((item, depth + 1, record))
         elif isinstance(value, (list, tuple)):
             for item in value:
-                stack.append((item, depth + 1))
+                if export and isinstance(item, Mapping):
+                    counts.append(0)
+                    stack.append((item, depth + 1, len(counts) - 1))
+                else:
+                    stack.append((item, depth + 1, record))
         elif isinstance(value, str) and len(value) > MAX_FIELD_CHARS:
             return (f"a field of {len(value):,} characters, over the "
                     f"{MAX_FIELD_CHARS:,} bound; it would be retained in the case")

@@ -84,10 +84,10 @@ Exit 0 is MATCH, 1 is MISMATCH, and 10 means it could not tell.
   submission over 64 KB, release-gate keeps its digest and reads the files again
   to confirm that nothing changed. A file edited in between blocks
   (`RG-DRIFT-001`). One that has gone holds (`RG-DRIFT-002`).
-- **Split a very large eval run into several files.** An evidence file may hold
-  up to 4,096 JSON keys. One over that is refused whole, and the release holds
-  (`RG-COV-002`). A promptfoo export can pass it below 300 cases. This demo
-  writes 200 short cases to a file.
+- **Large eval runs go in as they are.** The bound is 4,096 JSON keys for one
+  case and a million for the whole file. A file over either is refused whole, and
+  the release holds (`RG-COV-002`). Expect about a second for 1,000 cases and
+  15 to 20 seconds for 10,000.
 - **An approval is only as good as its source.** This demo's is simulated. To
   prove who signed, sign evidence with `release-gate sign` and pass
   `--trusted-keys`.
