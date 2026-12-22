@@ -11,6 +11,13 @@ All notable changes to release-gate will be documented in this file.
   `assure`; `examples/enterprise-demo/run_demo.py --check` requires the page and
   the command line to agree. The presenter script, integration guide and sample
   evidence are in `examples/enterprise-demo/`.
+- **Fixed: a submission over 64 KB could never PROMOTE.** A case embeds up to
+  64 KB of what it was composed from. Above that `assure --evidence` could not
+  confirm that the input was unchanged, and held (RG-DRIFT-002) whatever the
+  evidence said. The case now names the files, and the engine composes them again
+  and compares the digest. A file changed in between blocks. Records with no
+  file behind them, such as a session's, still hold above 64 KB. Digests of
+  smaller submissions are unchanged.
 - **Fixed: `assure` crashed when one tool reported two failures of one claim.**
   Two failed eval cases against the same claim stopped it with "duplicate
   record_id", so a badly failing release got an error instead of a BLOCK. Each

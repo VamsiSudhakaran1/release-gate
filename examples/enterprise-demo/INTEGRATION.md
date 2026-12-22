@@ -80,10 +80,14 @@ Exit 0 is MATCH, 1 is MISMATCH, and 10 means it could not tell.
   `state`, as this demo does.
 - **A report with no findings supports no claim.** A clean SARIF file is read,
   and proves nothing by itself.
-- **Keep one submission's files small.** Release-gate embeds input up to 64 KB.
-  Beyond that it cannot tie the input to the release, and holds (`RG-DRIFT-002`).
-  Submit summaries of very large eval runs. Here, R2 with 100 extra eval cases
-  holds for this reason alone.
+- **Leave the files where they are until the decision is made.** For a
+  submission over 64 KB, release-gate keeps its digest and reads the files again
+  to confirm that nothing changed. A file edited in between blocks
+  (`RG-DRIFT-001`). One that has gone holds (`RG-DRIFT-002`).
+- **Split a very large eval run into several files.** An evidence file may hold
+  up to 4,096 JSON keys. One over that is refused whole, and the release holds
+  (`RG-COV-002`). A promptfoo export can pass it below 300 cases. This demo
+  writes 200 short cases to a file.
 - **An approval is only as good as its source.** This demo's is simulated. To
   prove who signed, sign evidence with `release-gate sign` and pass
   `--trusted-keys`.

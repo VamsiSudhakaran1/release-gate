@@ -141,6 +141,11 @@ class TestTheDecisions:
         assert [c["counterexample_id"] for c in more["counterexamples"]] == \
             [c["counterexample_id"] for c in results["block"]["counterexamples"]]
 
+    def test_a_large_release_can_be_promoted_and_can_still_be_held(self):
+        assert view.evaluate(Settings("r2", extra_evals=1000))["decision"] == "PROMOTE"
+        assert view.evaluate(Settings("r2", extra_evals=1000, evidence={
+            "approval": "stale"}))["decision"] == "HOLD"
+
     def test_stale_evidence_is_withheld_and_says_whose_it_is(self):
         stale = _source(view.evaluate(Settings("r2", evidence={"evals": "stale"})), "evals")
         assert stale["produced_for"] == "R1"

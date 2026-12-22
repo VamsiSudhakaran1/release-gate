@@ -69,8 +69,9 @@ from release_gate.assurance.canonical import (
 SUBJECT_MODEL_VERSION = 1
 
 #: Inline content is embedded (and therefore re-verifiable offline) only below
-#: this size. Above it we keep the digest and say mutation is unverifiable
-#: rather than silently carrying a payload into every evidence pack.
+#: this size. Above it we keep the digest rather than carry the payload into every
+#: evidence pack. Mutation is then checked against the files the content was
+#: composed from, when the reference names them, and is otherwise unverifiable.
 MAX_INLINE_BYTES = 64 * 1024
 
 
@@ -471,8 +472,10 @@ class AssuranceSubject:
         if self.content_reference.kind is ReferenceKind.INLINE:
             # A binary payload keeps its digest but is not embedded, so there is
             # nothing to re-hash offline. Claiming otherwise would promise a
-            # re-check that recheck() cannot deliver.
-            return "inline" in self.content_reference.detail
+            # re-check that recheck() cannot deliver. An input composed from
+            # files is composed again from them, as a FILE is read again.
+            return bool("inline" in self.content_reference.detail
+                        or self.content_reference.detail.get("composed_from"))
         return self.content_reference.kind in _LOCALLY_RECHECKABLE
 
     @property
@@ -559,7 +562,11 @@ class AssuranceSubject:
         if kind is ReferenceKind.INLINE:
             payload = self.content_reference.detail.get("inline")
             if payload is None:
-                return None
+                parts = self.content_reference.detail.get("composed_from")
+                if not parts:
+                    return None
+                from release_gate.assurance.ingest import recompose
+                return digest_bytes(recompose(parts, lambda p: _contained(p, root)))
             return digest_bytes(payload.encode("utf-8") if isinstance(payload, str) else payload)
 
         if kind is ReferenceKind.ITEM_SET and items is not None:

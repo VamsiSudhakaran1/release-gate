@@ -56,7 +56,7 @@ from release_gate.assurance.case import (
 )
 from release_gate.assurance.origin import EvidenceOriginReport, evidence_origin
 from release_gate.assurance.ingest import (
-    Detection, InputKind, Normalisation, compose_inputs, detect_document, ingest_path,
+    Detection, InputKind, Normalisation, compose_submission, detect_document, ingest_path,
     normalise, subject_type_for,
 )
 from release_gate.assurance.methodology import (
@@ -1180,11 +1180,12 @@ def assure(path: str | Path, *, methodology: Optional[AssuranceMethodology] = No
     """
     source = Path(path)
     if evidence:
-        rows, content, read = compose_inputs(source, evidence, producers=producers)
+        rows, content, parts = compose_submission(source, evidence, producers=producers)
+        read = [shown for _how, shown in parts]
         normalisation = normalise(
             rows, detect_document(rows, filename=source.name, producers=producers),
             source=str(source), content=content, producers=producers,
-            signatures=signatures)
+            signatures=signatures, composed_from=parts)
         normalisation = dataclasses.replace(normalisation, notes=(
             f"composed from {len(read)} file(s): {', '.join(read)}",
         ) + tuple(normalisation.notes))

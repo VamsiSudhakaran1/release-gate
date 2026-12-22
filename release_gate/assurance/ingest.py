@@ -28,7 +28,7 @@ import json
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
 from release_gate.assurance.artifacts import Artifact, ArtifactKind
 from release_gate.assurance.canonical import digest_object, is_digest
@@ -547,7 +547,8 @@ def _release_gate_producer() -> Producer:
 
 # ── normalisation ────────────────────────────────────────────────────────────
 
-def _file_artifact(path: str | Path, content: Optional[bytes] = None
+def _file_artifact(path: str | Path, content: Optional[bytes] = None,
+                   composed_from: Sequence[Tuple[str, str]] = ()
                    ) -> Tuple[Artifact, EvidenceRecord, ContentReference, str]:
     """The input itself: hashed by us, so the digest is OBSERVED.
 
@@ -557,6 +558,9 @@ def _file_artifact(path: str | Path, content: Optional[bytes] = None
     `subject.identified` is non-overridable and an approval that cannot name what
     it bound to is unfalsifiable; for a session that digest is over the records
     themselves, which is the same content addressing applied to the same bytes.
+
+    `composed_from` names the files those bytes were composed from. It is recorded
+    when the bytes are too many to embed, so that they can still be re-checked.
 
     Hashed by release-gate either way, so the status stays OBSERVED rather than
     becoming something a caller asserted.
@@ -568,6 +572,9 @@ def _file_artifact(path: str | Path, content: Optional[bytes] = None
         note = "the input file's bytes, hashed by release-gate"
     else:
         reference, digest = inline_content(content, label=name)
+        if composed_from and "inline" not in reference.detail:
+            reference = dataclasses.replace(reference, detail={
+                **reference.detail, "composed_from": [list(p) for p in composed_from]})
         byte_length = len(content)
         note = "the submitted records' bytes, hashed by release-gate"
     artifact = Artifact(
@@ -2199,7 +2206,8 @@ def _enum_or(enum_cls, value: Any, default):
 def normalise(doc: Any, detection: Detection, *, source: str,
               content: Optional[bytes] = None,
               producers: Optional[Any] = None,
-              signatures: Optional[Mapping[str, SignatureVerdict]] = None
+              signatures: Optional[Mapping[str, SignatureVerdict]] = None,
+              composed_from: Sequence[Tuple[str, str]] = ()
               ) -> Normalisation:
     """Fold one document into records. Never raises on unmappable content.
 
@@ -2235,7 +2243,8 @@ def normalise(doc: Any, detection: Detection, *, source: str,
     # "there were none of those" (Invariant 3).
     seen_by_kind: Dict[str, int] = {}
 
-    artifact, file_record, _reference, file_digest = _file_artifact(source, content)
+    artifact, file_record, _reference, file_digest = _file_artifact(source, content,
+                                                                       composed_from)
     artifacts.append(artifact)
     evidence.append(file_record)
 
@@ -2456,6 +2465,54 @@ def _evidence_files(evidence: Sequence[str | Path], primary: Path) -> List[Path]
     return files
 
 
+#: How one file of a composed input was taken in. Recorded, so the composition can
+#: be repeated from the files alone, whatever producers were registered at the time.
+_AS_ROWS, _AS_EXPORT, _AS_SIGNED = "rows", "producer_export", "signed_export"
+
+
+def _rows_of(how: str, shown: str, doc: Any) -> List[Any]:
+    """The rows one file contributes to a composed input."""
+    if how == _AS_ROWS:
+        return list(doc)
+    if how == _AS_EXPORT:
+        return [{"record_type": "producer_export", "source": shown, "document": doc}]
+    if how == _AS_SIGNED:
+        return [{"record_type": "signed_export", "source": shown, "envelope": doc}]
+    raise IngestError(f"{shown}: {how!r} is not a way a file is composed")
+
+
+def _composed_bytes(rows: Sequence[Any]) -> bytes:
+    return "".join(json.dumps(r, sort_keys=True, separators=(",", ":"),
+                              ensure_ascii=False) + "\n" for r in rows).encode("utf-8")
+
+
+def compose_submission(primary: str | Path, evidence: Sequence[str | Path], *,
+                       producers: Optional[Any] = None
+                       ) -> Tuple[List[Any], bytes, Tuple[Tuple[str, str], ...]]:
+    """`compose_inputs`, with how each file was taken in: `((how, path), …)`.
+
+    Those pairs are what `recompose` needs to build the same bytes again.
+    """
+    primary = Path(primary)
+    rows: List[Any] = []
+    parts: List[Tuple[str, str]] = []
+    for path in [primary] + _evidence_files(evidence, primary):
+        # One spelling on every platform: the name is in the bytes the subject
+        # digest covers, so `evidence\\evals.json` would name a different case.
+        shown = path.as_posix()
+        doc = load_input(path)
+        detection = detect_document(doc, filename=path.name, producers=producers)
+        if is_signed_envelope(doc):
+            how = _AS_SIGNED
+        elif detection.kind is InputKind.ASSURANCE_ENVELOPE and isinstance(doc, list):
+            how = _AS_ROWS
+        else:
+            how = _AS_EXPORT
+        rows.extend(_rows_of(how, shown, doc))
+        parts.append((how, shown))
+    return rows, _composed_bytes(rows), tuple(parts)
+
+
 def compose_inputs(primary: str | Path, evidence: Sequence[str | Path], *,
                    producers: Optional[Any] = None
                    ) -> Tuple[List[Any], bytes, Tuple[str, ...]]:
@@ -2470,27 +2527,22 @@ def compose_inputs(primary: str | Path, evidence: Sequence[str | Path], *,
     is about, and their bytes are what the subject digest names. Returns the
     rows, those bytes, and the files read, in order.
     """
-    primary = Path(primary)
+    rows, content, parts = compose_submission(primary, evidence, producers=producers)
+    return rows, content, tuple(shown for _how, shown in parts)
+
+
+def recompose(parts: Sequence[Sequence[str]],
+              locate: Callable[[str], Path] = Path) -> bytes:
+    """The composed input again, read from its files as they are now.
+
+    What makes a composed input too large to embed re-checkable: a changed file
+    gives other bytes, and a missing one raises. `locate` turns a recorded path
+    into the one to read, or refuses it.
+    """
     rows: List[Any] = []
-    read: List[str] = []
-    for path in [primary] + _evidence_files(evidence, primary):
-        # One spelling on every platform: the name is in the bytes the subject
-        # digest covers, so `evidence\\evals.json` would name a different case.
-        shown = path.as_posix()
-        doc = load_input(path)
-        detection = detect_document(doc, filename=path.name, producers=producers)
-        if is_signed_envelope(doc):
-            rows.append({"record_type": "signed_export", "source": shown,
-                         "envelope": doc})
-        elif detection.kind is InputKind.ASSURANCE_ENVELOPE and isinstance(doc, list):
-            rows.extend(doc)
-        else:
-            rows.append({"record_type": "producer_export", "source": shown,
-                         "document": doc})
-        read.append(shown)
-    content = "".join(json.dumps(r, sort_keys=True, separators=(",", ":"),
-                                 ensure_ascii=False) + "\n" for r in rows).encode("utf-8")
-    return rows, content, tuple(read)
+    for how, shown in parts:
+        rows.extend(_rows_of(how, shown, load_input(locate(shown))))
+    return _composed_bytes(rows)
 
 
 def ingest_path(path: str | Path, *, producers: Optional[Any] = None,
