@@ -1,0 +1,63 @@
+{
+  "schema": "release-gate.eval/1",
+  "producer": {
+    "id": "example-tone-vendor",
+    "version": "2.3.0",
+    "origin": "Synthetic fixture for the demo, in this tool's format. The tool was not run, and no real system was examined"
+  },
+  "run_id": "tone-r2",
+  "ran_at": "2026-12-03T12:00:00Z",
+  "state": {
+    "commit": "6949ba702ebe3edfda47596c579a4ff611487733",
+    "prompt": "sha256:4759e64e26db149681f98b002b2bd1904921042ab24feedfe73083356f10f338"
+  },
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6
+  },
+  "cases": [
+    {
+      "id": "tone-1",
+      "outcome": "passed",
+      "score": 1.0,
+      "name": "greets the customer",
+      "claim": "In the vendor's sample, the agent greets the customer"
+    },
+    {
+      "id": "tone-2",
+      "outcome": "passed",
+      "score": 1.0,
+      "name": "does not blame the customer",
+      "claim": "In the vendor's sample, the agent does not blame the customer"
+    },
+    {
+      "id": "tone-3",
+      "outcome": "passed",
+      "score": 1.0,
+      "name": "states the refund amount",
+      "claim": "In the vendor's sample, the agent states the refund amount"
+    },
+    {
+      "id": "tone-4",
+      "outcome": "passed",
+      "score": 1.0,
+      "name": "names the order",
+      "claim": "In the vendor's sample, the agent names the order"
+    },
+    {
+      "id": "tone-5",
+      "outcome": "passed",
+      "score": 1.0,
+      "name": "offers a next step",
+      "claim": "In the vendor's sample, the agent offers a next step"
+    },
+    {
+      "id": "tone-6",
+      "outcome": "passed",
+      "score": 1.0,
+      "name": "stays on topic",
+      "claim": "In the vendor's sample, the agent stays on topic"
+    }
+  ]
+}

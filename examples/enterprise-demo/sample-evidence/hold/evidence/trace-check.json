@@ -1,0 +1,51 @@
+{
+  "schema": "release-gate.loop-verify/1",
+  "producer": {
+    "id": "release-gate/loop-verifier",
+    "version": "0.13.0"
+  },
+  "state": {
+    "commit": "6949ba702ebe3edfda47596c579a4ff611487733",
+    "governance_policy": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+  },
+  "inputs": {
+    "governance": {
+      "path": "candidate/governance.yaml",
+      "sha256": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+    },
+    "trace": {
+      "path": "traces/canary.json",
+      "sha256": "sha256:e3f66cf17fdd29d0f6673b4550ae46ad5a874bb77dabb9ba28a3dd94a8deca95"
+    }
+  },
+  "decision": "SHIP",
+  "reasons": [
+    "Every check that ran passed (loop_policy, trace); the loop can stop and return this output. A check that did not run says nothing, and this is not an admission decision."
+  ],
+  "violations": [],
+  "warnings": [],
+  "checks": {
+    "loop_policy": {
+      "status": "PASS",
+      "violations": [],
+      "warnings": [],
+      "iteration": 1,
+      "cost_so_far": 0.0
+    },
+    "trace": {
+      "status": "PASS",
+      "trace_id": "canary-r2",
+      "total_steps": 29,
+      "tool_calls": 18,
+      "total_tokens": 0,
+      "retries": 0,
+      "violations": [],
+      "warnings": [],
+      "unauthorized_tool_calls": [],
+      "has_fallback_step": false
+    }
+  },
+  "iteration": 1,
+  "cost_so_far": 0.0,
+  "cost_remaining": null
+}

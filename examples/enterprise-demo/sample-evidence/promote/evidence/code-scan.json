@@ -1,0 +1,1130 @@
+[
+  {
+    "record_type": "artifact",
+    "record_id": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+    "schema_version": 1,
+    "artifact_id": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+    "logical_id": "code:scanned-files",
+    "artifact_kind": "SOURCE_CODE",
+    "digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+    "digest_method": "SHA256_MANIFEST",
+    "digest_status": "OBSERVED",
+    "digest_attested_by": null,
+    "content_identified": true,
+    "created_by": "release-gate/static",
+    "created_at": "2026-12-03T09:00:00Z",
+    "inputs": [],
+    "revises": null,
+    "modified_by": [],
+    "signed_by": null,
+    "content_reference": null,
+    "byte_length": null,
+    "metadata": {
+      "role": "scanned-candidate",
+      "repository": null,
+      "root_relative": null,
+      "vcs": "none",
+      "commit": null,
+      "tree_state": "unknown",
+      "files_scanned": 3
+    }
+  },
+  {
+    "record_type": "claim",
+    "record_id": "sw:code-safety",
+    "schema_version": 1,
+    "claim_id": "sw:code-safety",
+    "statement": "static analysis found no unsafe pattern in this code",
+    "claim_type": "ASSERTION",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "provenance": "DECLARED",
+    "statement_reference": null,
+    "parents": [],
+    "supports": [],
+    "assumptions": [],
+    "supporting_evidence": [
+      "ev_13562123d58b1383"
+    ],
+    "contradicting_evidence": [],
+    "verification_attempts": [],
+    "equivalent_to": [],
+    "supersedes": null,
+    "criticality": null,
+    "is_root": false,
+    "extracted_by_model": null,
+    "created_at": "2026-12-03T09:00:00Z",
+    "metadata": {
+      "scope": "the 3 file(s) in the scanned set sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+      "producer_type": "release_gate_static"
+    }
+  },
+  {
+    "record_type": "claim",
+    "record_id": "sw:safeguard:governance_file",
+    "schema_version": 1,
+    "claim_id": "sw:safeguard:governance_file",
+    "statement": "this repository carries a valid governance file declaration",
+    "claim_type": "ASSERTION",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "provenance": "DECLARED",
+    "statement_reference": null,
+    "parents": [],
+    "supports": [],
+    "assumptions": [],
+    "supporting_evidence": [
+      "ev_2146cf67289ca449"
+    ],
+    "contradicting_evidence": [],
+    "verification_attempts": [],
+    "equivalent_to": [],
+    "supersedes": null,
+    "criticality": null,
+    "is_root": false,
+    "extracted_by_model": null,
+    "created_at": "2026-12-03T09:00:00Z",
+    "metadata": {
+      "scope": "this repository's governance file and source",
+      "does_not_ask": "whether the deployed system has a governance file",
+      "producer_type": "release_gate_static"
+    }
+  },
+  {
+    "record_type": "claim",
+    "record_id": "sw:safeguard:budget_ceiling",
+    "schema_version": 1,
+    "claim_id": "sw:safeguard:budget_ceiling",
+    "statement": "this repository carries a valid budget ceiling declaration",
+    "claim_type": "ASSERTION",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "provenance": "DECLARED",
+    "statement_reference": null,
+    "parents": [],
+    "supports": [],
+    "assumptions": [],
+    "supporting_evidence": [
+      "ev_b019c6f41c89834f"
+    ],
+    "contradicting_evidence": [],
+    "verification_attempts": [],
+    "equivalent_to": [],
+    "supersedes": null,
+    "criticality": null,
+    "is_root": false,
+    "extracted_by_model": null,
+    "created_at": "2026-12-03T09:00:00Z",
+    "metadata": {
+      "scope": "this repository's governance file and source",
+      "does_not_ask": "whether the deployed system has a budget ceiling",
+      "producer_type": "release_gate_static"
+    }
+  },
+  {
+    "record_type": "claim",
+    "record_id": "sw:safeguard:kill_switch",
+    "schema_version": 1,
+    "claim_id": "sw:safeguard:kill_switch",
+    "statement": "this repository carries a valid kill switch declaration",
+    "claim_type": "ASSERTION",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "provenance": "DECLARED",
+    "statement_reference": null,
+    "parents": [],
+    "supports": [],
+    "assumptions": [],
+    "supporting_evidence": [
+      "ev_cd4b2219ba81af07"
+    ],
+    "contradicting_evidence": [],
+    "verification_attempts": [],
+    "equivalent_to": [],
+    "supersedes": null,
+    "criticality": null,
+    "is_root": false,
+    "extracted_by_model": null,
+    "created_at": "2026-12-03T09:00:00Z",
+    "metadata": {
+      "scope": "this repository's governance file and source",
+      "does_not_ask": "whether the deployed system has a kill switch",
+      "producer_type": "release_gate_static"
+    }
+  },
+  {
+    "record_type": "claim",
+    "record_id": "sw:safeguard:team_owner",
+    "schema_version": 1,
+    "claim_id": "sw:safeguard:team_owner",
+    "statement": "this repository carries a valid team owner declaration",
+    "claim_type": "ASSERTION",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "provenance": "DECLARED",
+    "statement_reference": null,
+    "parents": [],
+    "supports": [],
+    "assumptions": [],
+    "supporting_evidence": [
+      "ev_ec661e4768ff325d"
+    ],
+    "contradicting_evidence": [],
+    "verification_attempts": [],
+    "equivalent_to": [],
+    "supersedes": null,
+    "criticality": null,
+    "is_root": false,
+    "extracted_by_model": null,
+    "created_at": "2026-12-03T09:00:00Z",
+    "metadata": {
+      "scope": "this repository's governance file and source",
+      "does_not_ask": "whether the deployed system has a team owner",
+      "producer_type": "release_gate_static"
+    }
+  },
+  {
+    "record_type": "claim",
+    "record_id": "sw:safeguard:auth_rate_limit",
+    "schema_version": 1,
+    "claim_id": "sw:safeguard:auth_rate_limit",
+    "statement": "this repository carries a valid auth rate limit declaration",
+    "claim_type": "ASSERTION",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "provenance": "DECLARED",
+    "statement_reference": null,
+    "parents": [],
+    "supports": [],
+    "assumptions": [],
+    "supporting_evidence": [
+      "ev_560e850e58b73d0e"
+    ],
+    "contradicting_evidence": [],
+    "verification_attempts": [],
+    "equivalent_to": [],
+    "supersedes": null,
+    "criticality": null,
+    "is_root": false,
+    "extracted_by_model": null,
+    "created_at": "2026-12-03T09:00:00Z",
+    "metadata": {
+      "scope": "this repository's governance file and source",
+      "does_not_ask": "whether the deployed system has a auth rate limit",
+      "producer_type": "release_gate_static"
+    }
+  },
+  {
+    "record_type": "claim",
+    "record_id": "sw:safeguard:eval_evidence",
+    "schema_version": 1,
+    "claim_id": "sw:safeguard:eval_evidence",
+    "statement": "this repository carries a valid eval evidence declaration",
+    "claim_type": "ASSERTION",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "provenance": "DECLARED",
+    "statement_reference": null,
+    "parents": [],
+    "supports": [],
+    "assumptions": [],
+    "supporting_evidence": [
+      "ev_88d6c6f5d076aa9c"
+    ],
+    "contradicting_evidence": [],
+    "verification_attempts": [],
+    "equivalent_to": [],
+    "supersedes": null,
+    "criticality": null,
+    "is_root": false,
+    "extracted_by_model": null,
+    "created_at": "2026-12-03T09:00:00Z",
+    "metadata": {
+      "scope": "this repository's governance file and source",
+      "does_not_ask": "whether the deployed system has a eval evidence",
+      "producer_type": "release_gate_static"
+    }
+  },
+  {
+    "record_type": "claim",
+    "record_id": "sw:safeguard:trace_policy",
+    "schema_version": 1,
+    "claim_id": "sw:safeguard:trace_policy",
+    "statement": "this repository carries a valid trace policy declaration",
+    "claim_type": "ASSERTION",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "provenance": "DECLARED",
+    "statement_reference": null,
+    "parents": [],
+    "supports": [],
+    "assumptions": [],
+    "supporting_evidence": [
+      "ev_79e41a775bd3d892"
+    ],
+    "contradicting_evidence": [],
+    "verification_attempts": [],
+    "equivalent_to": [],
+    "supersedes": null,
+    "criticality": null,
+    "is_root": false,
+    "extracted_by_model": null,
+    "created_at": "2026-12-03T09:00:00Z",
+    "metadata": {
+      "scope": "this repository's governance file and source",
+      "does_not_ask": "whether the deployed system has a trace policy",
+      "producer_type": "release_gate_static"
+    }
+  },
+  {
+    "record_type": "claim",
+    "record_id": "sw:safeguard:loop_boundary",
+    "schema_version": 1,
+    "claim_id": "sw:safeguard:loop_boundary",
+    "statement": "this repository carries a valid loop boundary declaration",
+    "claim_type": "ASSERTION",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "provenance": "DECLARED",
+    "statement_reference": null,
+    "parents": [],
+    "supports": [],
+    "assumptions": [],
+    "supporting_evidence": [
+      "ev_d600eee4bbf90dc4"
+    ],
+    "contradicting_evidence": [],
+    "verification_attempts": [],
+    "equivalent_to": [],
+    "supersedes": null,
+    "criticality": null,
+    "is_root": false,
+    "extracted_by_model": null,
+    "created_at": "2026-12-03T09:00:00Z",
+    "metadata": {
+      "scope": "this repository's governance file and source",
+      "does_not_ask": "whether the deployed system has a loop boundary",
+      "producer_type": "release_gate_static"
+    }
+  },
+  {
+    "record_type": "claim",
+    "record_id": "sw:admissible",
+    "schema_version": 1,
+    "claim_id": "sw:admissible",
+    "statement": "this change is safe to admit",
+    "claim_type": "ASSERTION",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "provenance": "DECLARED",
+    "statement_reference": null,
+    "parents": [
+      "sw:code-safety",
+      "sw:safeguard:governance_file",
+      "sw:safeguard:budget_ceiling",
+      "sw:safeguard:kill_switch",
+      "sw:safeguard:team_owner",
+      "sw:safeguard:auth_rate_limit",
+      "sw:safeguard:eval_evidence",
+      "sw:safeguard:trace_policy",
+      "sw:safeguard:loop_boundary"
+    ],
+    "supports": [],
+    "assumptions": [],
+    "supporting_evidence": [],
+    "contradicting_evidence": [],
+    "verification_attempts": [],
+    "equivalent_to": [],
+    "supersedes": null,
+    "criticality": null,
+    "is_root": true,
+    "extracted_by_model": null,
+    "created_at": "2026-12-03T09:00:00Z",
+    "metadata": {}
+  },
+  {
+    "record_type": "evidence",
+    "evidence_id": "ev_13562123d58b1383",
+    "record_id": "ev_13562123d58b1383",
+    "trust_status": "NOT_ESTABLISHED",
+    "trust": null,
+    "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
+    "independence_basis": "authenticated",
+    "schema_version": 1,
+    "evidence_type": "STATIC_FINDING",
+    "source": "release-gate-static:candidate",
+    "source_identity": "unauthenticated",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "timestamp": "2026-12-03T09:00:00Z",
+    "epistemic_status": "DERIVED",
+    "verification_method": null,
+    "applies_to_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+    "digest": null,
+    "content_reference": null,
+    "parent_evidence": [],
+    "supports_claims": [
+      "sw:code-safety"
+    ],
+    "contradicts_claims": [],
+    "provenance_status": "UNATTRIBUTED",
+    "coverage_status": "PARTIAL",
+    "coverage_note": "static analysis found nothing; that bounds what was scanned and never establishes that the code is safe",
+    "content": {
+      "findings": 0,
+      "score": 100,
+      "method": "STATIC_ANALYSIS",
+      "producer_type": "release_gate_static",
+      "state": {
+        "tree": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73"
+      },
+      "observation_kind": "SCOPED_ABSENCE",
+      "observation": "static analysis did not identify a pattern its ruleset reports in the scanned code",
+      "does_not_establish": [
+        "that the code is safe",
+        "that a flow the analyser does not model (beyond its cross-function summaries, dynamic dispatch, a language it does not parse) is absent",
+        "that this path executes at runtime, or how often"
+      ],
+      "limitations": [
+        "no git repository was found (or git is unavailable), so no commit is recorded; the scanned-set digest identifies the code"
+      ]
+    },
+    "metadata": {
+      "producer_type": "release_gate_static",
+      "modality": "CODE_SCANNER",
+      "determinism": "DETERMINISTIC",
+      "confidence_semantics": "ORDINAL_LABEL",
+      "coverage_semantics": "SCOPED_TO_TARGETS",
+      "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
+      "provenance_recorded": true,
+      "scanner_version": "0.13.0",
+      "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
+      "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
+      "binding": "SCANNED_FILES",
+      "repository": null,
+      "root_relative": null,
+      "vcs": "none",
+      "commit": null,
+      "tree_state": "unknown",
+      "scanned_set_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+      "files_scanned": 3
+    },
+    "stamped_on_arrival": false
+  },
+  {
+    "record_type": "evidence",
+    "evidence_id": "ev_2146cf67289ca449",
+    "record_id": "ev_2146cf67289ca449",
+    "trust_status": "NOT_ESTABLISHED",
+    "trust": null,
+    "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
+    "independence_basis": "authenticated",
+    "schema_version": 1,
+    "evidence_type": "ATTESTATION",
+    "source": "release-gate-static:candidate",
+    "source_identity": "unauthenticated",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "timestamp": "2026-12-03T09:00:00Z",
+    "epistemic_status": "DECLARED",
+    "verification_method": null,
+    "applies_to_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+    "digest": null,
+    "content_reference": null,
+    "parent_evidence": [],
+    "supports_claims": [
+      "sw:safeguard:governance_file"
+    ],
+    "contradicts_claims": [],
+    "provenance_status": "ATTRIBUTED",
+    "coverage_status": "PARTIAL",
+    "coverage_note": "declared safeguard; a declaration is not a runtime guarantee",
+    "content": {
+      "producer_type": "release_gate_static",
+      "observation_kind": "PRESENCE",
+      "observation": "a valid governance file declaration is present in this repository",
+      "does_not_establish": [
+        "that the safeguard fires at runtime",
+        "that the declaration describes the deployed system"
+      ],
+      "scope": "this repository's governance file and source",
+      "code": {
+        "governance_sha256": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "state": {
+        "tree": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+        "governance_policy": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "safeguard": "governance_file",
+      "status": "pass",
+      "detail": "governance.yaml valid (project: acme-refunds-agent)."
+    },
+    "metadata": {
+      "producer_type": "release_gate_static",
+      "modality": "CODE_SCANNER",
+      "determinism": "DETERMINISTIC",
+      "confidence_semantics": "ORDINAL_LABEL",
+      "coverage_semantics": "SCOPED_TO_TARGETS",
+      "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
+      "provenance_recorded": true,
+      "scanner_version": "0.13.0",
+      "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
+      "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
+      "binding": "SCANNED_FILES",
+      "repository": null,
+      "root_relative": null,
+      "vcs": "none",
+      "commit": null,
+      "tree_state": "unknown",
+      "scanned_set_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+      "files_scanned": 3
+    },
+    "stamped_on_arrival": false
+  },
+  {
+    "record_type": "evidence",
+    "evidence_id": "ev_b019c6f41c89834f",
+    "record_id": "ev_b019c6f41c89834f",
+    "trust_status": "NOT_ESTABLISHED",
+    "trust": null,
+    "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
+    "independence_basis": "authenticated",
+    "schema_version": 1,
+    "evidence_type": "ATTESTATION",
+    "source": "release-gate-static:candidate",
+    "source_identity": "unauthenticated",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "timestamp": "2026-12-03T09:00:00Z",
+    "epistemic_status": "DECLARED",
+    "verification_method": null,
+    "applies_to_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+    "digest": null,
+    "content_reference": null,
+    "parent_evidence": [],
+    "supports_claims": [
+      "sw:safeguard:budget_ceiling"
+    ],
+    "contradicts_claims": [],
+    "provenance_status": "ATTRIBUTED",
+    "coverage_status": "PARTIAL",
+    "coverage_note": "declared safeguard; a declaration is not a runtime guarantee",
+    "content": {
+      "producer_type": "release_gate_static",
+      "observation_kind": "PRESENCE",
+      "observation": "a valid budget ceiling declaration is present in this repository",
+      "does_not_establish": [
+        "that the safeguard fires at runtime",
+        "that the declaration describes the deployed system"
+      ],
+      "scope": "this repository's governance file and source",
+      "code": {
+        "governance_sha256": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "state": {
+        "tree": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+        "governance_policy": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "safeguard": "budget_ceiling",
+      "status": "pass",
+      "detail": "Daily cost ceiling set to $250."
+    },
+    "metadata": {
+      "producer_type": "release_gate_static",
+      "modality": "CODE_SCANNER",
+      "determinism": "DETERMINISTIC",
+      "confidence_semantics": "ORDINAL_LABEL",
+      "coverage_semantics": "SCOPED_TO_TARGETS",
+      "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
+      "provenance_recorded": true,
+      "scanner_version": "0.13.0",
+      "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
+      "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
+      "binding": "SCANNED_FILES",
+      "repository": null,
+      "root_relative": null,
+      "vcs": "none",
+      "commit": null,
+      "tree_state": "unknown",
+      "scanned_set_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+      "files_scanned": 3
+    },
+    "stamped_on_arrival": false
+  },
+  {
+    "record_type": "evidence",
+    "evidence_id": "ev_cd4b2219ba81af07",
+    "record_id": "ev_cd4b2219ba81af07",
+    "trust_status": "NOT_ESTABLISHED",
+    "trust": null,
+    "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
+    "independence_basis": "authenticated",
+    "schema_version": 1,
+    "evidence_type": "ATTESTATION",
+    "source": "release-gate-static:candidate",
+    "source_identity": "unauthenticated",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "timestamp": "2026-12-03T09:00:00Z",
+    "epistemic_status": "DECLARED",
+    "verification_method": null,
+    "applies_to_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+    "digest": null,
+    "content_reference": null,
+    "parent_evidence": [],
+    "supports_claims": [
+      "sw:safeguard:kill_switch"
+    ],
+    "contradicts_claims": [],
+    "provenance_status": "ATTRIBUTED",
+    "coverage_status": "PARTIAL",
+    "coverage_note": "declared safeguard; a declaration is not a runtime guarantee",
+    "content": {
+      "producer_type": "release_gate_static",
+      "observation_kind": "PRESENCE",
+      "observation": "a valid kill switch declaration is present in this repository",
+      "does_not_establish": [
+        "that the safeguard fires at runtime",
+        "that the declaration describes the deployed system"
+      ],
+      "scope": "this repository's governance file and source",
+      "code": {
+        "governance_sha256": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "state": {
+        "tree": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+        "governance_policy": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "safeguard": "kill_switch",
+      "status": "pass",
+      "detail": "Kill switch declared and its location exists."
+    },
+    "metadata": {
+      "producer_type": "release_gate_static",
+      "modality": "CODE_SCANNER",
+      "determinism": "DETERMINISTIC",
+      "confidence_semantics": "ORDINAL_LABEL",
+      "coverage_semantics": "SCOPED_TO_TARGETS",
+      "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
+      "provenance_recorded": true,
+      "scanner_version": "0.13.0",
+      "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
+      "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
+      "binding": "SCANNED_FILES",
+      "repository": null,
+      "root_relative": null,
+      "vcs": "none",
+      "commit": null,
+      "tree_state": "unknown",
+      "scanned_set_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+      "files_scanned": 3
+    },
+    "stamped_on_arrival": false
+  },
+  {
+    "record_type": "evidence",
+    "evidence_id": "ev_ec661e4768ff325d",
+    "record_id": "ev_ec661e4768ff325d",
+    "trust_status": "NOT_ESTABLISHED",
+    "trust": null,
+    "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
+    "independence_basis": "authenticated",
+    "schema_version": 1,
+    "evidence_type": "ATTESTATION",
+    "source": "release-gate-static:candidate",
+    "source_identity": "unauthenticated",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "timestamp": "2026-12-03T09:00:00Z",
+    "epistemic_status": "DECLARED",
+    "verification_method": null,
+    "applies_to_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+    "digest": null,
+    "content_reference": null,
+    "parent_evidence": [],
+    "supports_claims": [
+      "sw:safeguard:team_owner"
+    ],
+    "contradicts_claims": [],
+    "provenance_status": "ATTRIBUTED",
+    "coverage_status": "PARTIAL",
+    "coverage_note": "declared safeguard; a declaration is not a runtime guarantee",
+    "content": {
+      "producer_type": "release_gate_static",
+      "observation_kind": "PRESENCE",
+      "observation": "a valid team owner declaration is present in this repository",
+      "does_not_establish": [
+        "that the safeguard fires at runtime",
+        "that the declaration describes the deployed system"
+      ],
+      "scope": "this repository's governance file and source",
+      "code": {
+        "governance_sha256": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "state": {
+        "tree": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+        "governance_policy": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "safeguard": "team_owner",
+      "status": "pass",
+      "detail": "Owner: support-platform."
+    },
+    "metadata": {
+      "producer_type": "release_gate_static",
+      "modality": "CODE_SCANNER",
+      "determinism": "DETERMINISTIC",
+      "confidence_semantics": "ORDINAL_LABEL",
+      "coverage_semantics": "SCOPED_TO_TARGETS",
+      "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
+      "provenance_recorded": true,
+      "scanner_version": "0.13.0",
+      "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
+      "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
+      "binding": "SCANNED_FILES",
+      "repository": null,
+      "root_relative": null,
+      "vcs": "none",
+      "commit": null,
+      "tree_state": "unknown",
+      "scanned_set_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+      "files_scanned": 3
+    },
+    "stamped_on_arrival": false
+  },
+  {
+    "record_type": "evidence",
+    "evidence_id": "ev_560e850e58b73d0e",
+    "record_id": "ev_560e850e58b73d0e",
+    "trust_status": "NOT_ESTABLISHED",
+    "trust": null,
+    "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
+    "independence_basis": "authenticated",
+    "schema_version": 1,
+    "evidence_type": "ATTESTATION",
+    "source": "release-gate-static:candidate",
+    "source_identity": "unauthenticated",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "timestamp": "2026-12-03T09:00:00Z",
+    "epistemic_status": "DECLARED",
+    "verification_method": null,
+    "applies_to_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+    "digest": null,
+    "content_reference": null,
+    "parent_evidence": [],
+    "supports_claims": [
+      "sw:safeguard:auth_rate_limit"
+    ],
+    "contradicts_claims": [],
+    "provenance_status": "ATTRIBUTED",
+    "coverage_status": "PARTIAL",
+    "coverage_note": "declared safeguard; a declaration is not a runtime guarantee",
+    "content": {
+      "producer_type": "release_gate_static",
+      "observation_kind": "PRESENCE",
+      "observation": "a valid auth rate limit declaration is present in this repository",
+      "does_not_establish": [
+        "that the safeguard fires at runtime",
+        "that the declaration describes the deployed system"
+      ],
+      "scope": "this repository's governance file and source",
+      "code": {
+        "governance_sha256": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "state": {
+        "tree": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+        "governance_policy": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "safeguard": "auth_rate_limit",
+      "status": "pass",
+      "detail": "Auth required + rate limit set."
+    },
+    "metadata": {
+      "producer_type": "release_gate_static",
+      "modality": "CODE_SCANNER",
+      "determinism": "DETERMINISTIC",
+      "confidence_semantics": "ORDINAL_LABEL",
+      "coverage_semantics": "SCOPED_TO_TARGETS",
+      "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
+      "provenance_recorded": true,
+      "scanner_version": "0.13.0",
+      "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
+      "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
+      "binding": "SCANNED_FILES",
+      "repository": null,
+      "root_relative": null,
+      "vcs": "none",
+      "commit": null,
+      "tree_state": "unknown",
+      "scanned_set_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+      "files_scanned": 3
+    },
+    "stamped_on_arrival": false
+  },
+  {
+    "record_type": "evidence",
+    "evidence_id": "ev_88d6c6f5d076aa9c",
+    "record_id": "ev_88d6c6f5d076aa9c",
+    "trust_status": "NOT_ESTABLISHED",
+    "trust": null,
+    "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
+    "independence_basis": "authenticated",
+    "schema_version": 1,
+    "evidence_type": "ATTESTATION",
+    "source": "release-gate-static:candidate",
+    "source_identity": "unauthenticated",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "timestamp": "2026-12-03T09:00:00Z",
+    "epistemic_status": "DECLARED",
+    "verification_method": null,
+    "applies_to_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+    "digest": null,
+    "content_reference": null,
+    "parent_evidence": [],
+    "supports_claims": [
+      "sw:safeguard:eval_evidence"
+    ],
+    "contradicts_claims": [],
+    "provenance_status": "ATTRIBUTED",
+    "coverage_status": "PARTIAL",
+    "coverage_note": "declared safeguard; a declaration is not a runtime guarantee",
+    "content": {
+      "producer_type": "release_gate_static",
+      "observation_kind": "PRESENCE",
+      "observation": "a valid eval evidence declaration is present in this repository",
+      "does_not_establish": [
+        "that the safeguard fires at runtime",
+        "that the declaration describes the deployed system"
+      ],
+      "scope": "this repository's governance file and source",
+      "code": {
+        "governance_sha256": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "state": {
+        "tree": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+        "governance_policy": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "safeguard": "eval_evidence",
+      "status": "pass",
+      "detail": "3 eval case(s) defined."
+    },
+    "metadata": {
+      "producer_type": "release_gate_static",
+      "modality": "CODE_SCANNER",
+      "determinism": "DETERMINISTIC",
+      "confidence_semantics": "ORDINAL_LABEL",
+      "coverage_semantics": "SCOPED_TO_TARGETS",
+      "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
+      "provenance_recorded": true,
+      "scanner_version": "0.13.0",
+      "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
+      "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
+      "binding": "SCANNED_FILES",
+      "repository": null,
+      "root_relative": null,
+      "vcs": "none",
+      "commit": null,
+      "tree_state": "unknown",
+      "scanned_set_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+      "files_scanned": 3
+    },
+    "stamped_on_arrival": false
+  },
+  {
+    "record_type": "evidence",
+    "evidence_id": "ev_79e41a775bd3d892",
+    "record_id": "ev_79e41a775bd3d892",
+    "trust_status": "NOT_ESTABLISHED",
+    "trust": null,
+    "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
+    "independence_basis": "authenticated",
+    "schema_version": 1,
+    "evidence_type": "ATTESTATION",
+    "source": "release-gate-static:candidate",
+    "source_identity": "unauthenticated",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "timestamp": "2026-12-03T09:00:00Z",
+    "epistemic_status": "DECLARED",
+    "verification_method": null,
+    "applies_to_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+    "digest": null,
+    "content_reference": null,
+    "parent_evidence": [],
+    "supports_claims": [
+      "sw:safeguard:trace_policy"
+    ],
+    "contradicts_claims": [],
+    "provenance_status": "ATTRIBUTED",
+    "coverage_status": "PARTIAL",
+    "coverage_note": "declared safeguard; a declaration is not a runtime guarantee",
+    "content": {
+      "producer_type": "release_gate_static",
+      "observation_kind": "PRESENCE",
+      "observation": "a valid trace policy declaration is present in this repository",
+      "does_not_establish": [
+        "that the safeguard fires at runtime",
+        "that the declaration describes the deployed system"
+      ],
+      "scope": "this repository's governance file and source",
+      "code": {
+        "governance_sha256": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "state": {
+        "tree": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+        "governance_policy": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "safeguard": "trace_policy",
+      "status": "pass",
+      "detail": "Tool policy declared."
+    },
+    "metadata": {
+      "producer_type": "release_gate_static",
+      "modality": "CODE_SCANNER",
+      "determinism": "DETERMINISTIC",
+      "confidence_semantics": "ORDINAL_LABEL",
+      "coverage_semantics": "SCOPED_TO_TARGETS",
+      "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
+      "provenance_recorded": true,
+      "scanner_version": "0.13.0",
+      "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
+      "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
+      "binding": "SCANNED_FILES",
+      "repository": null,
+      "root_relative": null,
+      "vcs": "none",
+      "commit": null,
+      "tree_state": "unknown",
+      "scanned_set_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+      "files_scanned": 3
+    },
+    "stamped_on_arrival": false
+  },
+  {
+    "record_type": "evidence",
+    "evidence_id": "ev_d600eee4bbf90dc4",
+    "record_id": "ev_d600eee4bbf90dc4",
+    "trust_status": "NOT_ESTABLISHED",
+    "trust": null,
+    "independence_group": "sha256:10512c5d11f96b1c9fbb807b7d1c9b813bb64e12ade44d4ecbc2a461cc8d2ee0",
+    "independence_basis": "authenticated",
+    "schema_version": 1,
+    "evidence_type": "ATTESTATION",
+    "source": "release-gate-static:candidate",
+    "source_identity": "unauthenticated",
+    "producer": {
+      "producer_id": "release-gate/static",
+      "kind": "release_gate",
+      "identity_basis": "in-process",
+      "model": null,
+      "version": "0.13.0",
+      "attested_by": null
+    },
+    "timestamp": "2026-12-03T09:00:00Z",
+    "epistemic_status": "DECLARED",
+    "verification_method": null,
+    "applies_to_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+    "digest": null,
+    "content_reference": null,
+    "parent_evidence": [],
+    "supports_claims": [
+      "sw:safeguard:loop_boundary"
+    ],
+    "contradicts_claims": [],
+    "provenance_status": "ATTRIBUTED",
+    "coverage_status": "PARTIAL",
+    "coverage_note": "declared safeguard; a declaration is not a runtime guarantee",
+    "content": {
+      "producer_type": "release_gate_static",
+      "observation_kind": "PRESENCE",
+      "observation": "a valid loop boundary declaration is present in this repository",
+      "does_not_establish": [
+        "that the safeguard fires at runtime",
+        "that the declaration describes the deployed system"
+      ],
+      "scope": "this repository's governance file and source",
+      "code": {
+        "governance_sha256": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "state": {
+        "tree": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+        "governance_policy": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "safeguard": "loop_boundary",
+      "status": "pass",
+      "detail": "Loop boundary declared."
+    },
+    "metadata": {
+      "producer_type": "release_gate_static",
+      "modality": "CODE_SCANNER",
+      "determinism": "DETERMINISTIC",
+      "confidence_semantics": "ORDINAL_LABEL",
+      "coverage_semantics": "SCOPED_TO_TARGETS",
+      "declaration_digest": "sha256:a270ee7ffaacfc2da06e1758fcf10448658e3df4d3f69c31c23774594f2a4851",
+      "provenance_recorded": true,
+      "scanner_version": "0.13.0",
+      "analyser_digest": "sha256:bd16472ac320e220b20b7ccfdb2c892c1473c6d8ab65aa33d51dc994e13a9d04",
+      "ruleset_digest": "sha256:d269687d2227770a3a49e4b15f7016dc9eab9f3e22dc6d0c5cb06a4a0762bf83",
+      "binding": "SCANNED_FILES",
+      "repository": null,
+      "root_relative": null,
+      "vcs": "none",
+      "commit": null,
+      "tree_state": "unknown",
+      "scanned_set_digest": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+      "files_scanned": 3
+    },
+    "stamped_on_arrival": false
+  },
+  {
+    "record_type": "expectation",
+    "dimension": "agent_code_(static_analysis)",
+    "assessed": true,
+    "note": "Python assessed in depth (AST + taint).",
+    "observed_from": "release-gate/audit"
+  },
+  {
+    "record_type": "expectation",
+    "dimension": "declared_governance_safeguards",
+    "assessed": true,
+    "note": "Presence/validity of declarations checked — not whether they fire.",
+    "observed_from": "release-gate/audit"
+  },
+  {
+    "record_type": "expectation",
+    "dimension": "runtime_safeguard_behavior",
+    "assessed": false,
+    "note": "A static scan doesn't run the agent: kill-switch/budget/fallback are read as declared, not tested.",
+    "observed_from": "release-gate/audit"
+  },
+  {
+    "record_type": "expectation",
+    "dimension": "live_agent_behavior___red-team",
+    "assessed": false,
+    "note": "Eval evidence present (representativeness & freshness not verified here).",
+    "observed_from": "release-gate/audit"
+  },
+  {
+    "record_type": "expectation",
+    "dimension": "tool___mcp_permissions_&_blast_radius",
+    "assessed": false,
+    "note": "No tool-impact inventory yet (which tools can pay / delete / deploy).",
+    "observed_from": "release-gate/audit"
+  },
+  {
+    "record_type": "expectation",
+    "dimension": "deployment_binding_(commit_·_iam_·_remote_mcp_trust)",
+    "assessed": false,
+    "note": "Whether prod runs this commit, runtime IAM, and remote MCP trust are not supplied.",
+    "observed_from": "release-gate/audit"
+  }
+]

@@ -4,6 +4,22 @@ All notable changes to release-gate will be documented in this file.
 
 ## [Unreleased]
 
+- **Enterprise demo.** `python -m release_gate.demos.enterprise`, and
+  `/enterprise-demo` on the site. A refunds agent runs in a sandbox against a
+  mock ledger, and its release is decided BLOCK, then HOLD, then PROMOTE under
+  one unchanged policy. It runs offline with no model. Every decision comes from
+  `assure`; `examples/enterprise-demo/run_demo.py --check` requires the page and
+  the command line to agree. The presenter script, integration guide and sample
+  evidence are in `examples/enterprise-demo/`.
+- **Fixed: `assure` crashed when one tool reported two failures of one claim.**
+  Two failed eval cases against the same claim stopped it with "duplicate
+  record_id", so a badly failing release got an error instead of a BLOCK. Each
+  failed check is now its own failed branch.
+- **Fixed: a case with a failed check got a new `case_digest` every second.** A
+  check that states no time was given the time it was read. That time no longer
+  enters the digest, so the same files give the same digest. Digests of cases
+  with failed checks differ from those of 0.13.0.
+
 ## [0.13.0] — 2026-10-11
 
 ### 🔏 Signed evidence, a deploy-time check, containment drills, incidents, and a diversity-strict policy

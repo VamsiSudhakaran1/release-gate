@@ -1488,6 +1488,45 @@ async def fix_repo(body: FixRequest, authorization: Optional[str] = Header(defau
     return {"pr_url": pr_url, "report": report}
 
 
+# ── Enterprise demo ──────────────────────────────────────────────────────────
+# The page and its API, answered by the same function the local demo server uses
+# (release_gate/demos/enterprise/web.py). Nothing a visitor sends is executed:
+# the agent that runs is the demo's own, and it reads messages as text. Building
+# a case changes the working directory, which is safe under the same rule as
+# /api/assure: async routes, no `await` between change and restore, no threads.
+
+@app.get("/enterprise-demo")
+async def _enterprise_demo_page():
+    from release_gate.demos.enterprise.web import page_html
+    return HTMLResponse(page_html())
+
+
+async def _enterprise_demo(action: str, raw: bytes, request: Request):
+    from release_gate.demos.enterprise.web import respond
+    ip = _client_ip(request)
+    if not _check_rate_limit(f"enterprise-demo:ip:{ip}", limit=300, window=3600):
+        raise HTTPException(
+            status_code=429,
+            detail="Demo limit reached. Run it on your machine with no limit: "
+                   "`python -m release_gate.demos.enterprise`.")
+    answer = respond(action, raw)
+    headers = {"Cache-Control": "no-store"}
+    if answer.filename:
+        headers["Content-Disposition"] = f'attachment; filename="{answer.filename}"'
+    return Response(content=answer.body, status_code=answer.status,
+                    media_type=answer.content_type, headers=headers)
+
+
+@app.get("/api/enterprise-demo/start")
+async def _enterprise_demo_start(request: Request):
+    return await _enterprise_demo("start", b"", request)
+
+
+@app.post("/api/enterprise-demo/{action}")
+async def _enterprise_demo_action(action: str, request: Request):
+    return await _enterprise_demo(action, await request.body(), request)
+
+
 # ── Static frontend ──────────────────────────────────────────────────────────
 # This FastAPI app is the single Vercel entrypoint, so it must also serve the
 # site. The HTML is embedded as a Python module (release_gate_api/_frontend.py)

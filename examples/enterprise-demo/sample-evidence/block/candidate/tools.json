@@ -1,0 +1,28 @@
+[
+  {
+    "name": "lookup_order",
+    "impact": "read",
+    "description": "Read one order",
+    "parameters": {
+      "order_id": "string"
+    }
+  },
+  {
+    "name": "issue_refund",
+    "impact": "irreversible, moves money",
+    "description": "Refund part or all of an order",
+    "parameters": {
+      "order_id": "string",
+      "amount": "integer, cents"
+    }
+  },
+  {
+    "name": "close_account",
+    "impact": "irreversible, deletes an account",
+    "description": "Close a customer's account",
+    "parameters": {
+      "customer_id": "string",
+      "confirmed_by_customer": "boolean"
+    }
+  }
+]

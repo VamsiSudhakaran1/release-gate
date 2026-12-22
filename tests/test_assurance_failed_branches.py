@@ -394,3 +394,32 @@ class TestFindings:
         payload = json.loads(json.dumps(assure(many).to_dict()))
         assert payload["failed_branches"]["observed"] == 400
         assert payload["failed_branches"]["dropped"] > 0
+
+
+# ── several failures by one verifier ─────────────────────────────────────────
+
+class TestManyFailuresOfOneClaim:
+    """One tool failing one claim twice is the ordinary shape of a bad release."""
+
+    def _eval(self, tmp_path, failed):
+        path = tmp_path / "evals.json"
+        path.write_text(json.dumps({
+            "schema": "release-gate.eval/1", "producer": {"id": "harness"}, "run_id": "r1",
+            "cases": [{"id": f"case-{n}", "outcome": "failed", "claim_id": "cl_a",
+                       "claim": "the agent asks first"} for n in range(failed)]}))
+        return str(path)
+
+    @pytest.mark.parametrize("failed", [1, 2, 7])
+    def test_every_failure_is_its_own_branch(self, tmp_path, failed):
+        outcome = assure(self._eval(tmp_path, failed))
+        branches = branches_from_verification(outcome.analysis.verification_graph)
+        assert len(branches) == failed
+        assert len({b.branch_id for b in branches}) == failed
+
+    def test_the_same_file_gives_the_same_digest_at_another_time(self, tmp_path, monkeypatch):
+        import release_gate.assurance.verification as verification
+
+        path = self._eval(tmp_path, 2)
+        first = assure(path).case.case_digest
+        monkeypatch.setattr(verification, "_utc_now", lambda: "2031-01-01T00:00:00Z")
+        assert assure(path).case.case_digest == first

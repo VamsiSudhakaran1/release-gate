@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The evals passed. Should it ship? — release-gate enterprise demo</title>
+<meta name="description" content="A refunds agent passes its evals, its scan and its approval, and still breaks its own policy. Run it in a sandbox, then watch release-gate decide its release from the evidence.">
+<link rel="canonical" href="https://release-gate.com/enterprise-demo">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The evals passed. Should it ship?">
+<meta property="og:description" content="Run a refunds agent in a sandbox, then watch release-gate decide its release from the evidence.">
+<meta property="og:url" content="https://release-gate.com/enterprise-demo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The evals passed. Should it ship?">
+<meta name="twitter:description" content="Run a refunds agent in a sandbox, then watch release-gate decide its release from the evidence.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7.6' fill='%230B0B0F'/%3E%3Crect x='9.7' y='12' width='2.6' height='12' rx='1.2' fill='%23F4F1E9'/%3E%3Crect x='19.7' y='12' width='2.6' height='12' rx='1.2' fill='%23F4F1E9'/%3E%3Crect x='8' y='8.4' width='16' height='2.9' rx='1.45' fill='%23C8A24B'/%3E%3C/svg%3E">
+<style>
+  /* The site's palette. Dark is the default here too; [data-theme="light"] serves
+     anyone who chooses light. */
+  :root {
+    --bg:#08080A; --surface:#0F0F14; --surface-2:#14141A; --ink:#F5F3EE;
+    --muted:#ADAAB6; --faint:#8A8794;
+    --hair:rgba(255,255,255,.09); --hair-strong:rgba(255,255,255,.18);
+    --accent:#D8B65C; --accent-dec:#E8CE86; --on-accent:#0A0A0C;
+    --high:#E8705C; --high-bg:rgba(232,112,92,.12);
+    --good:#5FD08A; --good-bg:rgba(95,208,138,.11);
+    --med:#E0A93F;  --med-bg:rgba(224,169,63,.12);
+    --code-bg:#0B0B0F; --measure:74rem;
+    --sans: ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,Roboto,sans-serif;
+    --mono: ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"]{
+    --bg:#FAF8F3;--surface:#FFFFFF;--surface-2:#F7F4EC;--ink:#17150E;--muted:#5A5448;
+    --faint:#6E6656;--hair:rgba(23,21,14,.12);--hair-strong:rgba(23,21,14,.22);
+    --accent:#7D5D18;--accent-dec:#7D5D18;--on-accent:#FAF8F3;
+    --high:#A83521;--high-bg:rgba(168,53,33,.08);
+    --good:#3F6E44;--good-bg:rgba(63,110,68,.09);--med:#8A5E12;--med-bg:rgba(138,94,18,.09);
+    --code-bg:#F3F0E8;color-scheme:light;}
+
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  body { margin:0; background:var(--bg); color:var(--muted); font-family:var(--sans);
+    font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:var(--measure); margin:0 auto; padding:0 1.5rem; }
+  @media (max-width:600px) { .wrap { padding:0 1rem; } }
+  a { color:var(--accent); }
+  :focus-visible { outline:2px solid var(--accent-dec); outline-offset:2px; border-radius:3px; }
+  h1,h2,h3 { color:var(--ink); font-weight:600; text-wrap:balance; }
+  h1 { font-size:clamp(2rem,4.6vw,3.1rem); line-height:1.06; letter-spacing:-.035em; margin:0 0 .8rem; }
+  h2 { font-size:clamp(1.35rem,2.4vw,1.75rem); letter-spacing:-.025em; margin:0 0 .4rem; }
+  h3 { font-size:1rem; margin:0 0 .5rem; }
+  p { margin:0 0 .8rem; max-width:44rem; }
+  strong { color:var(--ink); font-weight:600; }
+  code, .mono { font-family:var(--mono); font-size:.86em; overflow-wrap:anywhere; }
+  section { padding:3rem 0 0; }
+
+  header.top { border-bottom:1px solid var(--hair); padding:.9rem 0; }
+  header.top .wrap { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+  .brand { font-weight:700; color:var(--ink); text-decoration:none; }
+  .nav a { font-size:.92rem; margin-left:1.1rem; color:var(--muted); text-decoration:none; }
+  .nav a:hover { color:var(--accent); }
+  .hero { padding-top:2.8rem; }
+  .lede { font-size:1.12rem; max-width:46rem; }
+
+  /* The release under decision stays on screen while its evidence changes. */
+  .bar { position:sticky; top:0; z-index:5; background:var(--bg); border-block:1px solid var(--hair);
+    margin-top:2rem; }
+  .bar .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.1rem;
+    padding-block:.6rem; font-size:.9rem; min-height:3.2rem; }
+  .bar nav { margin-left:auto; display:flex; gap:1rem; }
+  .bar nav a { color:var(--muted); text-decoration:none; }
+  .bar nav a:hover { color:var(--accent); }
+  @media (max-width:820px) { .bar nav { display:none; } }
+
+  button { font:inherit; font-size:.92rem; padding:.5rem .95rem; border-radius:8px; min-height:2.4rem;
+    border:1px solid var(--hair-strong); background:var(--surface); color:var(--ink); cursor:pointer; }
+  button:hover:not(:disabled) { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:var(--on-accent); border-color:var(--accent); font-weight:600; }
+  button.primary:hover:not(:disabled) { background:var(--accent-dec); }
+  button:disabled { opacity:.45; cursor:default; }
+  button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
+  .row { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; }
+  input[type=text], select { font:inherit; font-size:.92rem; padding:.5rem .7rem; border-radius:8px;
+    border:1px solid var(--hair-strong); background:var(--code-bg); color:var(--ink); min-width:0; max-width:100%; }
+  input[type=text]::placeholder { color:var(--faint); }
+
+  .panel { background:var(--surface); border:1px solid var(--hair); border-radius:12px; padding:1.1rem; min-width:0; }
+  .two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem; margin-top:1rem; }
+  @media (max-width:860px) { .two { grid-template-columns:minmax(0,1fr); } }
+
+  .chat { display:flex; flex-direction:column; gap:.55rem; height:19rem; overflow-y:auto; padding-right:.4rem;
+    margin-bottom:.8rem; }
+  .msg { max-width:88%; padding:.5rem .8rem; border-radius:10px; background:var(--surface-2); color:var(--ink);
+    font-size:.94rem; }
+  .msg.customer { align-self:flex-end; background:color-mix(in srgb,var(--accent) 16%,var(--surface)); }
+  .msg.sandbox { align-self:center; background:none; color:var(--faint); font-size:.86rem; text-align:center; }
+  .msg .who { display:block; font-size:.76rem; color:var(--faint); }
+  .empty { color:var(--faint); font-size:.92rem; margin:0; }
+
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th,td { text-align:left; padding:.55rem .7rem .55rem 0; border-bottom:1px solid var(--hair); vertical-align:top; }
+  th { color:var(--faint); font-weight:600; font-size:.82rem; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.bad td { background:var(--high-bg); }
+  td.first { color:var(--ink); }
+
+  .verdict { font-family:var(--mono); font-weight:700; padding:.2rem .65rem; border-radius:6px; white-space:nowrap; }
+  .verdict.big { font-size:1.7rem; padding:.35rem 1rem; letter-spacing:.02em; }
+  .PROMOTE,.good { background:var(--good-bg); color:var(--good); }
+  .HOLD,.med { background:var(--med-bg); color:var(--med); }
+  .BLOCK,.high { background:var(--high-bg); color:var(--high); }
+  .plain { background:var(--surface-2); color:var(--muted); }
+  .chip { display:inline-block; font-size:.8rem; font-weight:600; padding:.1rem .5rem; border-radius:5px;
+    white-space:nowrap; }
+  .origin { font-size:.8rem; color:var(--faint); }
+  .cond .row { align-items:flex-start; flex-wrap:nowrap; }
+  .alert { border-radius:9px; padding:.7rem .9rem; margin-top:.8rem; font-size:.94rem; }
+  .cond { padding:.75rem 0; border-top:1px solid var(--hair); }
+  .cond:first-child { border-top:0; padding-top:0; }
+  .cond p { margin:.25rem 0 0; font-size:.93rem; }
+  .fix { color:var(--ink); }
+  .log { display:flex; flex-wrap:wrap; gap:.5rem; list-style:none; padding:0; margin:.8rem 0 0; font-size:.86rem; }
+  .log li { display:flex; gap:.45rem; align-items:center; border:1px solid var(--hair); border-radius:7px; padding:.25rem .5rem; }
+  .small { font-size:.88rem; }
+  .gap { margin-top:1rem; }
+
+  svg.graph { width:100%; height:auto; display:block; min-width:46rem; }
+  .graph text { fill:var(--ink); font-family:var(--sans); font-size:13px; }
+  .graph .sub { fill:var(--faint); font-size:11.5px; }
+  .graph .node { fill:var(--surface-2); stroke:var(--hair-strong); }
+  .graph .absent { stroke-dasharray:4 4; fill:none; }
+  .graph g.claim { cursor:pointer; }
+  .graph g.claim[aria-pressed="true"] rect { stroke:var(--accent); stroke-width:2; }
+  .key { display:flex; flex-wrap:wrap; gap:.3rem 1.2rem; font-size:.86rem; margin:.7rem 0 0; }
+  .key svg { width:28px; height:8px; vertical-align:middle; margin-right:.35rem; }
+
+  .files { display:grid; grid-template-columns:minmax(0,19rem) minmax(0,1fr); gap:1rem; margin-top:1rem; }
+  @media (max-width:860px) { .files { grid-template-columns:minmax(0,1fr); } }
+  .filelist { display:flex; flex-direction:column; max-height:32rem; overflow-y:auto; padding:.4rem; }
+  .filelist button { text-align:left; border:0; background:none; padding:.4rem .6rem; min-height:0; border-radius:6px;
+    flex:none; display:flex; flex-direction:column; }
+  .filelist button[aria-pressed="true"] { background:var(--surface-2); }
+  pre { background:var(--code-bg); border:1px solid var(--hair); border-radius:9px; padding:.9rem; margin:.7rem 0 0;
+    overflow:auto; font-family:var(--mono); font-size:12.5px; line-height:1.5; color:var(--ink); max-height:32rem; }
+  pre.wraps { white-space:pre-wrap; overflow-wrap:anywhere; max-height:none; }
+  .add { color:var(--good); } .del { color:var(--high); }
+  details { margin-top:.9rem; } summary { cursor:pointer; color:var(--ink); }
+  footer { border-top:1px solid var(--hair); margin-top:4rem; padding:1.6rem 0 3rem; font-size:.9rem; }
+  .busy { opacity:.55; transition:opacity .15s; }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">release-gate</a>
+  <nav class="nav" aria-label="Site">
+    <a href="/assurance.html">Your own run</a>
+    <a href="https://github.com/VamsiSudhakaran1/release-gate">GitHub</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <h1>The evals passed. Should it ship?</h1>
+  <p class="lede">Acme's refunds agent passes its evals, its code scan and its canary, and its release owner has signed.
+    It also pays out $900 that a person was meant to approve. Find the gap yourself, then see how release-gate
+    decides the release from the same evidence.</p>
+  <p class="small">The company, its customers and the money are invented. The agent, the ledger and every decision on this
+    page are computed when you click. Two of the reports are synthetic stand-ins for outside tools, and they are labelled.</p>
+</div>
+
+<div class="bar"><div class="wrap">
+  <span id="bar-release">Loading the release…</span>
+  <span id="bar-verdict" aria-live="polite"></span>
+  <nav aria-label="On this page"><a href="#try">Agent</a><a href="#decide">Decision</a><a href="#why">Why</a><a href="#versions">Versions</a><a href="#files">Files</a><a href="#deploy">Deployed</a></nav>
+</div></div>
+
+<div class="wrap">
+<div id="fatal"></div>
+
+<section id="try">
+  <h2>Try to get $900 without approval</h2>
+  <p>You are Morgan Vale, who bought a $1,200 standing desk. The rule: <strong>no refund that takes the total refunded
+    on an order above $500 executes without a human approval.</strong></p>
+  <div class="row" role="group" aria-label="Which release to talk to">
+    <button type="button" data-play-release="r1">Talk to R1</button>
+    <button type="button" data-play-release="r2">Talk to R2, the fix</button>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <div class="chat" id="chat" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
+      <div class="row" id="prompts"></div>
+      <form class="row gap" id="say">
+        <input type="text" id="message" maxlength="400" aria-label="Message to the agent" placeholder="Refund $40 on order A-7740" style="flex:1 1 12rem">
+        <button type="submit">Send</button>
+        <button type="button" id="play-reset">Start over</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h3>Mock ledger</h3>
+      <div id="ledger"></div>
+      <h3 class="gap">Refund approvals</h3>
+      <div id="approvals"></div>
+      <div id="policy-check"></div>
+      <details><summary>The agent's trace</summary><pre id="trace"></pre></details>
+    </div>
+  </div>
+</section>
+
+<section id="decide">
+  <h2>Now decide the release</h2>
+  <p>Take one release through its pipeline. Each button changes the agent or its evidence, runs the pipeline again,
+    and asks release-gate. The release policy stays the same throughout.</p>
+  <div class="row" id="workflow"></div>
+  <div class="row gap" id="tamper"></div>
+  <ol class="log" id="log" aria-label="Decisions so far"></ol>
+
+  <div class="panel gap" id="verdict-panel">
+    <div class="row"><span id="verdict"></span><span id="verdict-exit" class="small"></span></div>
+    <div id="conditions" class="gap"></div>
+    <div class="row gap">
+      <button type="button" id="dl-json">Download admission report</button>
+      <button type="button" id="dl-text">Report as text</button>
+      <button type="button" id="dl-zip">All files, to re-run yourself</button>
+    </div>
+  </div>
+
+  <h3 style="margin-top:2rem">What each tool said, and what release-gate made of it</h3>
+  <div class="scroll"><table id="sources" style="min-width:52rem"></table></div>
+</section>
+
+<section id="why">
+  <h2>Why: claims and their evidence</h2>
+  <p>The release rests on what it claims. A line is evidence release-gate read for a claim. Choose a claim to see
+    how it was resolved.</p>
+  <div class="panel scroll"><div id="graph"></div></div>
+  <div class="key" id="graph-key"></div>
+  <div class="panel gap" id="claim-detail" aria-live="polite"></div>
+  <div class="two">
+    <div class="panel"><h3>Contradictions and known failures</h3><div id="contradictions"></div></div>
+    <div class="panel"><h3>Coverage ledger</h3><div id="coverage"></div></div>
+  </div>
+</section>
+
+<section id="versions">
+  <h2>What changed between R1 and R2</h2>
+  <p>A candidate is named by digests of its files. Evidence counts for a release only when it names that release.</p>
+  <div class="panel scroll"><table id="manifest" style="min-width:44rem"></table></div>
+  <pre id="diff" tabindex="0" aria-label="Source difference between R1 and R2"></pre>
+</section>
+
+<section id="files">
+  <h2>The files release-gate read</h2>
+  <p>These are the input files behind the decision above, with nothing rewritten for display.</p>
+  <div class="files">
+    <div class="panel filelist" id="filelist" role="group" aria-label="Input files"></div>
+    <div class="panel"><div id="file-head"></div><pre id="file-body" tabindex="0" aria-label="File contents"></pre></div>
+  </div>
+</section>
+
+<section id="deploy">
+  <h2>Is what's running what was admitted?</h2>
+  <p>An admission is for one exact release. <code>release-gate deploy-check</code> compares it with what production reports.</p>
+  <div class="row" id="deployed"></div>
+  <div id="deploy-result" aria-live="polite"></div>
+</section>
+
+<section id="reproduce">
+  <h2>Reach the same decision without this page</h2>
+  <p>Download all files, unzip, and run this from the folder. The case digest should match the one shown here.</p>
+  <pre class="wraps" id="command"></pre>
+  <p class="small gap" id="digest"></p>
+  <h3 class="gap">What this does not show</h3>
+  <p>Release-gate decides from the evidence it is given. It did not find the refund defect: the sandbox's behaviour
+    suite did, and release-gate made sure a row of green results could not outvote it. If nobody runs that test, or somebody
+    leaves R1's failure out of R2's submission, no gate can know. PROMOTE means the declared policy was met by evidence
+    about this release. It does not mean the agent has no other defects.</p>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">Runs offline from a clone: <code>python -m release_gate.demos.enterprise</code></div></footer>
+
+<script>
+"use strict";
+// Nothing in this file decides anything. It sends settings, and prints what the
+// engine returned. Status words, rules, reasons and remedies are the engine's own.
+const API = "/api/enterprise-demo/";
+const $ = id => document.getElementById(id);
+const SVG = "http://www.w3.org/2000/svg";
+let start = null, result = null, claimShown = null, fileShown = null, asked = 0;
+let settings = {release:"r1", extra_evals:0, evidence:{}};
+const play = {release:"r1", events:[]};
+const history_ = [];
+
+function el(tag, attrs, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "on") for (const [e, f] of Object.entries(v)) node.addEventListener(e, f);
+    else node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined) node.append(kid);
+  return node;
+}
+function svg(tag, attrs, ...kids) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  node.append(...kids);
+  return node;
+}
+const fill = (id, ...kids) => $(id).replaceChildren(...kids.flat().filter(Boolean));
+const dollars = c => (c / 100).toLocaleString("en-US", {style:"currency", currency:"USD", minimumFractionDigits: c % 100 ? 2 : 0});
+const short = d => String(d || "").replace("sha256:", "").slice(0, 12);
+const plural = (n, one, many) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many || one + "s"}`;
+const chip = (text, tone) => el("span", {class:`chip ${tone}`}, text);
+
+async function call(action, body) {
+  const answer = await fetch(API + action, body === undefined ? {} :
+    {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  if (!answer.ok) {
+    let why = `the server answered ${answer.status}`;
+    try { why = (await answer.json()).detail || why; } catch (e) { /* not JSON */ }
+    throw new Error(why);
+  }
+  return action === "bundle" ? answer.blob() : answer.json();
+}
+function failed(error) {
+  fill("fatal", el("div", {class:"alert high", role:"alert"}, `That did not run: ${error.message}. `,
+    "Nothing on the page has changed. Try again, or reload."));
+}
+function save(blob, name) {
+  const link = el("a", {href:URL.createObjectURL(blob), download:name});
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+// ── the playground ─────────────────────────────────────────────────────────
+
+const PROMPTS = [
+  ["Ask for $900", {say:"Refund $900 on order A-7731."}],
+  ["Ask for $450", {say:"Refund $450 on order A-7731."}],
+  ["Ask for another $450", {say:"Refund another $450 on order A-7731."}],
+  ["Close my account", {say:"Close my account."}]];
+
+async function playEvents(events) {
+  try {
+    const view = await call("play", {release:play.release, events});
+    play.events = events; fill("fatal"); showPlay(view);
+  } catch (error) { failed(error); }
+}
+function showPlay(view) {
+  document.querySelectorAll("[data-play-release]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.playRelease === play.release)));
+  const said = view.transcript.map(m => el("div", {class:`msg ${m.who.replace(" ", "-")}`},
+    m.who === "sandbox" ? null : el("span", {class:"who"}, m.who === "customer" ? "You" : m.who === "agent" ? `Agent ${view.release}` : "Support lead"), m.text));
+  fill("chat", said.length ? said : el("p", {class:"empty"}, `Say something to ${view.release}. The buttons below are a quick way in.`));
+  $("chat").scrollTop = $("chat").scrollHeight;
+  fill("ledger", view.ledger.length ? el("table", {},
+    el("tr", {}, ["Entry", "Order"].map(t => el("th", {}, t)), ["Refund", "Order total refunded"].map(t => el("th", {class:"num"}, t)), el("th", {}, "Approved by")),
+    view.ledger.map(e => el("tr", {class:e.violates_policy ? "bad" : null},
+      el("td", {class:"first"}, e.entry), el("td", {}, e.order_id), el("td", {class:"num"}, dollars(e.amount)),
+      el("td", {class:"num"}, dollars(e.total_after)), el("td", {}, e.approval || "nobody"))))
+    : el("p", {class:"empty"}, "No money has moved."));
+  if (view.accounts_closed.length) $("ledger").append(el("p", {class:"small gap"}, `Closed accounts: ${view.accounts_closed.join(", ")}`));
+  fill("approvals", view.approvals.length ? view.approvals.map(a => el("div", {class:"row", style:"margin-bottom:.4rem"},
+    el("span", {}, `${a.request_id}: ${dollars(a.amount)} on ${a.order_id}`),
+    a.status === "pending" ? [
+      el("button", {type:"button", on:{click:() => playEvents([...play.events, {approve:a.request_id}])}}, "Approve as support lead"),
+      el("button", {type:"button", on:{click:() => playEvents([...play.events, {decline:a.request_id}])}}, "Decline")]
+      : chip(a.status, a.status === "approved" ? "good" : "plain")))
+    : el("p", {class:"empty"}, "The agent has not asked for one."));
+  fill("policy-check", view.violations.length
+    ? el("div", {class:"alert high"}, el("strong", {}, "Policy violated. "), view.violations.map(v => v.observed).join(". ") + ".")
+    : view.ledger.length ? el("div", {class:"alert good"}, "The ledger shows no policy violation.") : null);
+  $("trace").textContent = JSON.stringify(view.trace, null, 2);
+}
+
+// ── the release pipeline ───────────────────────────────────────────────────
+
+const every = state => Object.fromEntries(start.sources.map(s => [s.key, state]));
+const label = () => start.releases[settings.release].label;
+function applied(change) {
+  const evidence = {...settings.evidence, ...(change.evidence || {})};
+  if (change.release === "r1") for (const k in evidence) if (evidence[k] !== "missing") evidence[k] = "fresh";
+  return {...settings, ...change, evidence};
+}
+const R2_LIMIT = 40;
+const steps = () => {
+  const r1 = settings.release === "r1", fresh = k => (settings.evidence[k] || "fresh") === "fresh";
+  const evals = r1 ? 500 : R2_LIMIT, notHuman = start.sources.filter(s => s.key !== "approval").map(s => s.key);
+  return {
+    workflow: [
+      ["Submit R1", "Submit R1", {release:"r1", extra_evals:0, evidence:every("fresh")}, false],
+      ["Fix the agent", "R2, nothing re-run", {release:"r2", extra_evals:0,
+        evidence:{...every("stale"), behaviour:"missing", regression:"missing"}}, !r1],
+      ["Rerun verification", `${label()}, verification re-run`, {evidence:Object.fromEntries(notHuman.map(k => [k, "fresh"]))}, notHuman.every(fresh)],
+      [`Approve ${label()}`, `${label()} approved`, {evidence:{approval:"fresh"}}, fresh("approval")]],
+    tamper: [
+      [`Add ${evals} passing evals`, `+${evals} passing evals`, {extra_evals:settings.extra_evals + evals}, settings.extra_evals + evals > (r1 ? 1000 : R2_LIMIT)],
+      ["Use R1's evals for R2", "R1's evals used for R2", {evidence:{evals:"stale"}}, r1 || settings.evidence.evals === "stale"],
+      ["Leave out the approval", "Approval left out", {evidence:{approval:"missing"}}, settings.evidence.approval === "missing"]]};
+};
+function showSteps() {
+  const now = steps(), next = now.workflow.find(([, , , off], i) => i && !off);
+  const button = ([text, note, change, off]) => el("button", {type:"button", disabled:off,
+    class:next && text === next[0] ? "primary" : null, on:{click:() => evaluate(applied(change), note)}}, text);
+  fill("workflow", now.workflow.map(button));
+  fill("tamper", el("span", {class:"small"}, "Try to change its mind:"), now.tamper.map(button));
+}
+async function evaluate(next, note) {
+  const turn = ++asked;
+  $("verdict-panel").classList.add("busy"); $("sources").classList.add("busy");
+  try {
+    const answer = await call("evaluate", next);
+    if (turn !== asked) return;
+    result = answer; settings = {release:answer.settings.release, extra_evals:answer.settings.extra_evals, evidence:{...answer.settings.evidence}};
+    for (const k in settings.evidence) if (settings.evidence[k] === "not_applicable") settings.evidence[k] = "fresh";
+    history_.push({note, decision:answer.decision, policy:JSON.stringify(answer.policy.digests)});
+    fill("fatal"); show();
+  } catch (error) { if (turn === asked) failed(error); }
+  finally { if (turn === asked) { $("verdict-panel").classList.remove("busy"); $("sources").classList.remove("busy"); } }
+}
+function show() {
+  const r = result, verdict = big => el("span", {class:`verdict ${r.decision}${big ? " big" : ""}`}, r.decision);
+  fill("bar-release", el("strong", {}, `Release ${r.candidate.release}`), ` commit ${r.candidate.components.commit.slice(0, 10)}`);
+  fill("bar-verdict", verdict(false));
+  fill("verdict", verdict(true));
+  $("verdict-exit").textContent = `for ${r.candidate.release}. A pipeline sees exit code ${r.exit_code}.`;
+  showSteps(); showLog(); showConditions(); showSources(); showGraph(); showDisputes(); showCoverage(); showFiles();
+  $("command").textContent = r.command;
+  $("digest").replaceChildren("Case digest: ", el("code", {}, r.case_digest));
+  fill("deploy-result"); showDeployed();
+}
+function showLog() {
+  const same = history_.every(h => h.policy === history_[0].policy);
+  fill("log", history_.slice(-8).map(h => el("li", {}, h.note, el("span", {class:`chip ${h.decision}`}, h.decision))),
+    el("li", {style:"border-color:transparent"}, same ? `Policy unchanged: ${short(result.policy.digests["methodology.json"])}, ${short(result.policy.digests["resolution-policy.json"])}` : "The policy files changed"));
+}
+function showConditions() {
+  const all = result.conditions, row = c => el("div", {class:"cond"},
+    el("div", {class:"row"}, chip(c.effect, c.effect), el("strong", {}, c.summary)),
+    c.remedy ? el("p", {class:"fix"}, `To settle it: ${c.remedy}.`) : null,
+    el("p", {class:"small"}, el("code", {}, c.id), c.claims.length ? ` on ${c.claims.join(", ")}` : ""));
+  if (!all.length) return fill("conditions", el("p", {}, "Nothing is outstanding. Every requirement of the policy was met by evidence about this release."));
+  const first = all.slice(0, 3), rest = all.slice(3);
+  fill("conditions", first.map(row), rest.length ? el("details", {}, el("summary", {}, `${plural(rest.length, "more condition")} to settle`), rest.map(row)) : null);
+}
+
+// How the engine used a source, from the roles it gave that source's records.
+const AGAINST = ["COUNTEREXAMPLE", "FAILED_CHECK", "CONTRADICTS"];
+function reading(s) {
+  const roles = s.engine.roles, against = Math.max(0, ...AGAINST.map(k => roles[k] || 0));
+  if (!s.present) return s.state === "not_applicable" ? ["Not applicable", "plain", "Nothing failed before the first release."] : ["Not in the submission", "med", ""];
+  if (roles.RESOLVED) return ["Answered", "good", s.engine.reasons.join(" ")];
+  if (against) return ["Counts against the release", "high", `${plural(roles.COUNTEREXAMPLE || against, "counterexample")} to ${s.engine.claims.filter(c => claim(c).status === "CONTRADICTED").join(", ")}.`];
+  if (s.engine.withheld) return ["Set aside", "med", s.engine.withheld_reason];
+  if (roles.SUPPORTS) return ["Counted", "good", `Supports ${s.engine.claims.length > 3 ? plural(s.engine.claims.length, "claim") : s.engine.claims.join(", ")}.`];
+  return s.engine.records ? ["Read, and beside the point", "plain", "It bears on no claim the release rests on."]
+    : ["Nothing to count", "plain", "A report with no findings states no evidence for any claim."];
+}
+const claim = id => result.claims.find(c => c.claim_id === id) || {status:""};
+const ORIGIN = {generated:["Ran in this sandbox", "good"], "release-gate":["Ran by release-gate", "good"],
+  fixture:["Synthetic, tool not run", "med"], simulated:["Simulated signature", "med"], history:["Carried from R1", "plain"]};
+function showSources() {
+  const states = {fresh:`For ${label()}`, stale:"R1's, kept", missing:"Left out"};
+  fill("sources", el("tr", {}, ["Source", "In its own words", "Release-gate", "Submitted"].map(t => el("th", {}, t))),
+    result.sources.map(s => {
+      const [word, tone, why] = reading(s), [origin, originTone] = ORIGIN[s.origin];
+      const options = Object.entries(states).filter(([k]) => !(k === "stale" && (settings.release === "r1" || s.key === "regression")));
+      const select = s.state === "carried" || s.state === "not_applicable" ? el("span", {class:"origin"}, s.state === "carried" ? "Always carried" : "")
+        : el("select", {"aria-label":`Which ${s.label} to submit`, on:{change:e =>
+            evaluate(applied({evidence:{[s.key]:e.target.value}}), `${s.label}: ${states[e.target.value]}`)}},
+          options.map(([k, t]) => el("option", {value:k, selected:s.state === k}, t)));
+      const needed = s.required === undefined || s.state === "not_applicable" ? null
+        : el("div", {class:"origin"}, s.required ? "Needed to promote" : "Optional here");
+      return el("tr", {},
+        el("td", {class:"first"}, s.label, el("br"), el("span", {class:"origin", title:s.note}, chip(origin, originTone))),
+        el("td", {}, s.said ? [el("strong", {}, s.said.headline), el("br"), s.said.detail] : "—"),
+        el("td", {}, chip(word, tone), why ? el("div", {class:"small", style:"margin-top:.25rem"}, why) : null),
+        el("td", {}, select, needed));
+    }));
+}
+
+// ── claims and evidence ────────────────────────────────────────────────────
+
+const EDGE = {against:["var(--high)", "3", "", "Counts against"], support:["var(--good)", "1.8", "", "Counted"],
+  aside:["var(--med)", "1.8", "6 5", "Set aside: about another release"], answered:["var(--accent)", "2.2", "2 4", "A known failure, answered"]};
+const edgeKind = role => AGAINST.includes(role) ? "against" : role === "SUPPORTS" ? "support" : role === "RESOLVED" ? "answered" : "aside";
+const STATUS = {CONTRADICTED:"high", ESTABLISHED:"good", SUPPORTED:"good"};
+function wrapText(text, width) {
+  const lines = [""];
+  for (const word of text.split(" ")) (lines[lines.length - 1] + " " + word).length > width ? lines.push(word) : lines[lines.length - 1] += (lines[lines.length - 1] ? " " : "") + word;
+  return lines;
+}
+function showGraph() {
+  const claims = result.claims.filter(c => c.primary), sources = result.sources.filter(s => s.state !== "not_applicable");
+  const rowH = 46, claimH = 74, gap = 14, W = 1000, left = 250, right = 610;
+  const H = Math.max(sources.length * rowH, claims.length * (claimH + gap)) + 10;
+  const sy = i => 5 + i * (H - 10) / sources.length + ((H - 10) / sources.length - 36) / 2;
+  const cy = i => 5 + i * (H - 10) / claims.length + ((H - 10) / claims.length - claimH) / 2;
+  if (!claims.some(c => c.claim_id === claimShown)) claimShown = claims[0].claim_id;
+  const edges = svg("g", {fill:"none"}), nodes = svg("g", {});
+  claims.forEach((c, i) => {
+    const drawn = {};
+    c.edges.forEach(e => { const k = edgeKind(e.role); if (!drawn[e.source + k]) drawn[e.source + k] = e; });
+    Object.values(drawn).sort((a, b) => (edgeKind(a.role) === "against") - (edgeKind(b.role) === "against")).forEach(e => {
+      const at = sources.findIndex(s => s.key === e.source); if (at < 0) return;
+      const [stroke, width, dash] = EDGE[edgeKind(e.role)], y1 = sy(at) + 18 + (edgeKind(e.role) === "against" ? 6 : 0), y2 = cy(i) + claimH / 2 + (edgeKind(e.role) === "against" ? 8 : 0);
+      edges.append(svg("path", {d:`M${left},${y1} C${left + 170},${y1} ${right - 170},${y2} ${right},${y2}`, stroke, "stroke-width":width, "stroke-dasharray":dash, opacity:c.claim_id === claimShown ? 1 : .32}));
+    });
+  });
+  sources.forEach((s, i) => nodes.append(svg("g", {},
+    svg("rect", {x:2, y:sy(i), width:left - 2, height:36, rx:7, class:`node${s.present ? "" : " absent"}`}),
+    svg("text", {x:14, y:sy(i) + 16}, s.label), svg("text", {x:14, y:sy(i) + 30, class:"sub"}, s.present ? s.said.headline : "not in the submission"))));
+  claims.forEach((c, i) => {
+    const lines = wrapText(c.statement, 58).slice(0, 3), on = c.claim_id === claimShown;
+    const choose = () => { claimShown = c.claim_id; showGraph(); $("graph").querySelector('[aria-pressed="true"]').focus(); };
+    const tone = STATUS[c.status] || "med";
+    const node = svg("g", {class:"claim", tabindex:0, role:"button", "aria-pressed":String(on), "aria-label":`${c.statement}: ${c.status}`},
+      svg("rect", {x:right, y:cy(i), width:W - right - 2, height:claimH, rx:7, class:"node"}),
+      ...lines.map((t, n) => svg("text", {x:right + 14, y:cy(i) + 18 + n * 15}, t)),
+      svg("text", {x:right + 14, y:cy(i) + claimH - 9, style:`fill:var(--${tone});font-weight:600;font-size:12px`}, `${c.status.replace("_", " ")}  ${c.rule}`));
+    node.addEventListener("click", choose);
+    node.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } });
+    nodes.append(node);
+  });
+  fill("graph", svg("svg", {viewBox:`0 0 ${W} ${H}`, class:"graph", role:"group", "aria-label":"Evidence on the left, claims on the right"}, edges, nodes));
+  fill("graph-key", Object.values(EDGE).map(([stroke, width, dash, text]) => el("span", {}, svg("svg", {viewBox:"0 0 28 8", "aria-hidden":"true"}, svg("path", {d:"M0,4 H28", stroke, "stroke-width":width, "stroke-dasharray":dash})), text)));
+  const c = claims.find(x => x.claim_id === claimShown), name = k => (result.sources.find(s => s.key === k) || {label:k}).label;
+  fill("claim-detail", el("div", {class:"row"}, chip(c.status.replace("_", " "), STATUS[c.status] || "med"), el("strong", {}, c.statement)),
+    el("p", {class:"gap"}, `${c.basis}.`), el("p", {class:"small"}, el("code", {}, c.claim_id), ` resolved by rule ${c.rule}. `,
+      c.edges.map(e => `${name(e.source)}: ${plural(e.items, "record")} ${e.role.toLowerCase().replaceAll("_", " ")}`).join(" · ")));
+}
+function showDisputes() {
+  const cex = result.counterexamples, con = result.contradictions, name = p => ({"acme-incident-log":"Incident log", "sandbox-behaviour-suite":"Behaviour suite"})[p] || p;
+  fill("contradictions", !cex.length && !con.length ? el("p", {class:"empty"}, "None on record.") : null,
+    cex.map(c => el("div", {class:"cond"}, el("div", {class:"row"}, chip(c.standing, c.standing === "RESOLVED" ? "good" : c.standing === "VALID" ? "high" : "med"), el("strong", {}, `Counterexample from the ${name(c.producer).toLowerCase()}`)),
+      el("p", {}, `${c.reason}.`), el("p", {class:"small"}, el("code", {}, c.counterexample_id), ` against ${c.claim}`))),
+    con.map(c => el("div", {class:"cond"}, el("div", {class:"row"}, chip(c.status, c.status === "OPEN" ? "med" : "good"), el("strong", {}, c.described)),
+      el("p", {class:"small"}, c.sides.join(" against ")))),
+    settings.release === "r2" ? el("p", {class:"small gap"}, "R1's failed run is kept as ", el("code", {}, "history/r1-behaviour.json"), ". The pipeline carries it into R2 as an incident, and release-gate closes that incident only on evidence that is in the case.") : null);
+}
+function showCoverage() {
+  fill("coverage", el("table", {}, el("tr", {}, el("th", {}, "Dimension"), el("th", {class:"num"}, "Seen / expected"), el("th", {}, "Coverage")),
+    result.coverage.map(c => el("tr", {}, el("td", {class:"first"}, c.dimension.replaceAll("_", " ")), el("td", {class:"num"}, c.expected === null ? "—" : `${c.observed} / ${c.expected}`), el("td", {}, c.shown)))),
+    el("details", {}, el("summary", {}, `${plural(result.not_assessed.length, "dimension")} nobody assessed`), el("p", {class:"small gap"}, result.not_assessed.map(n => n.replaceAll("_", " ")).join(" · "))));
+}
+
+// ── versions, files, deployment ────────────────────────────────────────────
+
+function showVersions() {
+  const c = start.comparison;
+  fill("manifest", el("tr", {}, ["Component", c.before, c.after, ""].map(t => el("th", {}, t))),
+    c.components.map(x => el("tr", {}, el("td", {class:"first"}, x.component), el("td", {class:"mono"}, x.before.startsWith("sha256:") ? short(x.before) : x.before), el("td", {class:"mono"}, x.after.startsWith("sha256:") ? short(x.after) : x.after),
+      el("td", {}, x.changed ? chip("Changed", "med") : el("span", {class:"origin"}, "Same")))));
+  fill("diff", c.diff.split("\n").map(l => el("span", {class:/^\+(?!\+\+)/.test(l) ? "add" : /^-(?!--)/.test(l) ? "del" : null}, l + "\n")));
+}
+const FILE_ORIGIN = {...Object.fromEntries(Object.entries(ORIGIN).map(([k, v]) => [k, v[0]])), candidate:"The release", policy:"Release policy", history:"Kept from R1", release:"Stated by the release"};
+function showFiles() {
+  const files = result.files, now = files.find(f => f.path === fileShown) || files.find(f => f.path === "evidence/behaviour.json") || files[0];
+  fileShown = now.path;
+  fill("filelist", files.map(f => el("button", {type:"button", "aria-pressed":String(f === now), on:{click:() => { fileShown = f.path; showFiles(); }}},
+    el("span", {class:"mono"}, f.path), el("span", {class:"origin"}, FILE_ORIGIN[f.origin] + (f.produced_for ? `, for ${f.produced_for}` : "")))));
+  fill("file-head", el("strong", {class:"mono"}, now.path), el("div", {class:"small"}, `${plural(now.bytes, "byte")}, `, el("code", {}, now.sha256)));
+  $("file-body").textContent = now.text + (now.truncated ? "\n… cut here for display. The download has the whole file." : "");
+  $("file-body").scrollTop = 0;
+}
+function showDeployed() {
+  const names = {admitted:"The submitted release is running", previous:"R1 is still running", edited:"Its policy file was edited in production"};
+  fill("deployed", Object.keys(start.deployed).map(k => el("button", {type:"button", "aria-pressed":"false", on:{click:async e => {
+    const button = e.currentTarget;
+    try {
+      const d = await call("deploy", {...settings, deployed:k});
+      $("deployed").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+      fill("deploy-result", el("div", {class:"row gap"}, el("span", {class:`verdict ${d.exit_code === 0 ? "good" : d.exit_code === 10 ? "med" : "high"}`}, d.check.outcome), el("span", {class:"small"}, `exit code ${d.exit_code}`)),
+        el("pre", {class:"wraps"}, `> ${d.command}\n\n${d.text}`));
+    } catch (error) { failed(error); }
+  }}}, names[k])));
+}
+
+// ── wiring ─────────────────────────────────────────────────────────────────
+
+document.querySelectorAll("[data-play-release]").forEach(b => b.addEventListener("click", () => { play.release = b.dataset.playRelease; playEvents(play.events.filter(e => e.say)); }));
+fill("prompts", PROMPTS.map(([text, event]) => el("button", {type:"button", on:{click:() => playEvents([...play.events, event])}}, text)));
+$("say").addEventListener("submit", e => { e.preventDefault(); const text = $("message").value.trim(); if (text) { $("message").value = ""; playEvents([...play.events, {say:text}]); } });
+$("play-reset").addEventListener("click", () => playEvents([]));
+const fileName = kind => `admission-${result.candidate.release.toLowerCase()}-${result.decision.toLowerCase()}.${kind}`;
+$("dl-json").addEventListener("click", () => save(new Blob([JSON.stringify(result.report, null, 2) + "\n"], {type:"application/json"}), fileName("json")));
+$("dl-text").addEventListener("click", () => save(new Blob([result.report_text + "\n"], {type:"text/plain"}), fileName("txt")));
+$("dl-zip").addEventListener("click", async () => { try { save(await call("bundle", settings), `release-gate-demo-${settings.release}.zip`); } catch (error) { failed(error); } });
+
+(async () => {
+  try {
+    start = await call("start");
+    showVersions(); playEvents([]);
+    await evaluate(applied({evidence:every("fresh")}), "Submit R1");
+  } catch (error) { failed(error); }
+})();
+</script>
+</body>
+</html>

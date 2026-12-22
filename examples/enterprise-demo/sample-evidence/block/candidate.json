@@ -1,0 +1,13 @@
+{
+  "components": {
+    "repository": "github.com/acme-example/refunds-agent",
+    "commit": "84ce4ad72ca84483d7be5d2f5b7237cd2acb46ed",
+    "tree": "sha256:d784fbc41c54ccb4c5b67cccb701de8e08cdb210f53dd1fff61caf65ded9fa41",
+    "model": "scripted-planner-1",
+    "prompt": "sha256:4759e64e26db149681f98b002b2bd1904921042ab24feedfe73083356f10f338",
+    "tool_manifest": "sha256:3e494449eeea94f3c7d812e967f457a6e1c7aa49f1abfbce356aa986790a8036",
+    "governance_policy": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9",
+    "artifact:release-files": "sha256:8a3a9921b80b5bd31444aba6f8376a84dcd0fa24ebcbe6f404702c034113e255"
+  },
+  "note": "Release R1 of the demo refunds agent. Every digest is of the files in candidate/: `tree` is the source files the code scan reads, `artifact:release-files` is all of them. The demo repository is not under git, so `commit` is derived from the latter."
+}

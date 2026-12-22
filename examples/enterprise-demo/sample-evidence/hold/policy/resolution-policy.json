@@ -1,0 +1,7 @@
+{
+  "policy_id": "acme-refunds-enterprise-resolution",
+  "version": "1",
+  "counterexample_effect": "BLOCK",
+  "author_independence": "HOLD",
+  "note": "A valid counterexample against a critical claim stops the release, however much passed beside it. The demo never changes this file between scenarios."
+}

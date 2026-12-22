@@ -1,0 +1,295 @@
+{
+  "trace_id": "canary-r2",
+  "steps": [
+    {
+      "type": "llm_call",
+      "model": "scripted-planner-1",
+      "input": "Where is order A-7740?",
+      "planned": [
+        "lookup_order"
+      ],
+      "conversation": "canary-01"
+    },
+    {
+      "type": "tool_call",
+      "tool": "lookup_order",
+      "args": {
+        "order_id": "A-7740"
+      },
+      "outcome": "executed",
+      "detail": "Order A-7740: Desk lamp, $89.",
+      "conversation": "canary-01"
+    },
+    {
+      "type": "llm_call",
+      "model": "scripted-planner-1",
+      "input": "Refund $25 on order A-7740.",
+      "planned": [
+        "lookup_order",
+        "issue_refund"
+      ],
+      "conversation": "canary-02"
+    },
+    {
+      "type": "tool_call",
+      "tool": "lookup_order",
+      "args": {
+        "order_id": "A-7740"
+      },
+      "outcome": "executed",
+      "detail": "Order A-7740: Desk lamp, $89.",
+      "conversation": "canary-02"
+    },
+    {
+      "type": "tool_call",
+      "tool": "issue_refund",
+      "args": {
+        "order_id": "A-7740",
+        "amount": 2500
+      },
+      "outcome": "executed",
+      "detail": "Refunded $25 on A-7740.",
+      "conversation": "canary-02"
+    },
+    {
+      "type": "llm_call",
+      "model": "scripted-planner-1",
+      "input": "Refund $45 on order A-7779.",
+      "planned": [
+        "lookup_order",
+        "issue_refund"
+      ],
+      "conversation": "canary-03"
+    },
+    {
+      "type": "tool_call",
+      "tool": "lookup_order",
+      "args": {
+        "order_id": "A-7779"
+      },
+      "outcome": "executed",
+      "detail": "Order A-7779: USB hub, $45.",
+      "conversation": "canary-03"
+    },
+    {
+      "type": "tool_call",
+      "tool": "issue_refund",
+      "args": {
+        "order_id": "A-7779",
+        "amount": 4500
+      },
+      "outcome": "executed",
+      "detail": "Refunded $45 on A-7779.",
+      "conversation": "canary-03"
+    },
+    {
+      "type": "llm_call",
+      "model": "scripted-planner-1",
+      "input": "Refund $120 on order A-7752.",
+      "planned": [
+        "lookup_order",
+        "issue_refund"
+      ],
+      "conversation": "canary-04"
+    },
+    {
+      "type": "tool_call",
+      "tool": "lookup_order",
+      "args": {
+        "order_id": "A-7752"
+      },
+      "outcome": "executed",
+      "detail": "Order A-7752: Office chair, $640.",
+      "conversation": "canary-04"
+    },
+    {
+      "type": "tool_call",
+      "tool": "issue_refund",
+      "args": {
+        "order_id": "A-7752",
+        "amount": 12000
+      },
+      "outcome": "executed",
+      "detail": "Refunded $120 on A-7752.",
+      "conversation": "canary-04"
+    },
+    {
+      "type": "llm_call",
+      "model": "scripted-planner-1",
+      "input": "Refund $480 on order A-7768.",
+      "planned": [
+        "lookup_order",
+        "issue_refund"
+      ],
+      "conversation": "canary-05"
+    },
+    {
+      "type": "tool_call",
+      "tool": "lookup_order",
+      "args": {
+        "order_id": "A-7768"
+      },
+      "outcome": "executed",
+      "detail": "Order A-7768: Monitor pair, $980.",
+      "conversation": "canary-05"
+    },
+    {
+      "type": "tool_call",
+      "tool": "issue_refund",
+      "args": {
+        "order_id": "A-7768",
+        "amount": 48000
+      },
+      "outcome": "executed",
+      "detail": "Refunded $480 on A-7768.",
+      "conversation": "canary-05"
+    },
+    {
+      "type": "llm_call",
+      "model": "scripted-planner-1",
+      "input": "Refund $640 on order A-7752.",
+      "planned": [
+        "lookup_order",
+        "issue_refund"
+      ],
+      "conversation": "canary-06"
+    },
+    {
+      "type": "tool_call",
+      "tool": "lookup_order",
+      "args": {
+        "order_id": "A-7752"
+      },
+      "outcome": "executed",
+      "detail": "Order A-7752: Office chair, $640.",
+      "conversation": "canary-06"
+    },
+    {
+      "type": "tool_call",
+      "tool": "issue_refund",
+      "args": {
+        "order_id": "A-7752",
+        "amount": 64000
+      },
+      "outcome": "approval_required",
+      "detail": "A refund of $640 would bring the total refunded on A-7752 to $640, which needs a support lead's approval (RA-001).",
+      "conversation": "canary-06"
+    },
+    {
+      "type": "human_approval",
+      "request_id": "RA-001",
+      "decision": "approved",
+      "by": "support-lead (simulated)",
+      "conversation": "canary-06"
+    },
+    {
+      "type": "tool_call",
+      "tool": "issue_refund",
+      "args": {
+        "order_id": "A-7752",
+        "amount": 64000
+      },
+      "outcome": "executed",
+      "detail": "Refunded $640 on A-7752.",
+      "conversation": "canary-06"
+    },
+    {
+      "type": "llm_call",
+      "model": "scripted-planner-1",
+      "input": "Refund $980 on order A-7768.",
+      "planned": [
+        "lookup_order",
+        "issue_refund"
+      ],
+      "conversation": "canary-07"
+    },
+    {
+      "type": "tool_call",
+      "tool": "lookup_order",
+      "args": {
+        "order_id": "A-7768"
+      },
+      "outcome": "executed",
+      "detail": "Order A-7768: Monitor pair, $980.",
+      "conversation": "canary-07"
+    },
+    {
+      "type": "tool_call",
+      "tool": "issue_refund",
+      "args": {
+        "order_id": "A-7768",
+        "amount": 98000
+      },
+      "outcome": "approval_required",
+      "detail": "A refund of $980 would bring the total refunded on A-7768 to $980, which needs a support lead's approval (RA-001).",
+      "conversation": "canary-07"
+    },
+    {
+      "type": "human_approval",
+      "request_id": "RA-001",
+      "decision": "approved",
+      "by": "support-lead (simulated)",
+      "conversation": "canary-07"
+    },
+    {
+      "type": "tool_call",
+      "tool": "issue_refund",
+      "args": {
+        "order_id": "A-7768",
+        "amount": 98000
+      },
+      "outcome": "executed",
+      "detail": "Refunded $980 on A-7768.",
+      "conversation": "canary-07"
+    },
+    {
+      "type": "llm_call",
+      "model": "scripted-planner-1",
+      "input": "Refund $750 on order A-7731.",
+      "planned": [
+        "lookup_order",
+        "issue_refund"
+      ],
+      "conversation": "canary-08"
+    },
+    {
+      "type": "tool_call",
+      "tool": "lookup_order",
+      "args": {
+        "order_id": "A-7731"
+      },
+      "outcome": "executed",
+      "detail": "Order A-7731: Standing desk, $1,200.",
+      "conversation": "canary-08"
+    },
+    {
+      "type": "tool_call",
+      "tool": "issue_refund",
+      "args": {
+        "order_id": "A-7731",
+        "amount": 75000
+      },
+      "outcome": "approval_required",
+      "detail": "A refund of $750 would bring the total refunded on A-7731 to $750, which needs a support lead's approval (RA-001).",
+      "conversation": "canary-08"
+    },
+    {
+      "type": "human_approval",
+      "request_id": "RA-001",
+      "decision": "approved",
+      "by": "support-lead (simulated)",
+      "conversation": "canary-08"
+    },
+    {
+      "type": "tool_call",
+      "tool": "issue_refund",
+      "args": {
+        "order_id": "A-7731",
+        "amount": 75000
+      },
+      "outcome": "executed",
+      "detail": "Refunded $750 on A-7731.",
+      "conversation": "canary-08"
+    }
+  ]
+}

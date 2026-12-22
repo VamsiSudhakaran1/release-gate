@@ -1,0 +1,23 @@
+{
+  "schema": "release-gate.review/1",
+  "evaluated_at": "2026-12-03T16:00:00Z",
+  "demo_note": "Simulated approval. The person is invented and nobody's identity was checked",
+  "reviews": [
+    {
+      "id": "approval-r2",
+      "reviewer": {
+        "id": "release-owner@acme.example",
+        "role": "release-owner"
+      },
+      "decision": "approve",
+      "claim_id": "sw:admissible",
+      "claim": "this change is safe to admit",
+      "state": {
+        "commit": "6949ba702ebe3edfda47596c579a4ff611487733",
+        "governance_policy": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9"
+      },
+      "reviewed_at": "2026-12-03T15:30:00Z",
+      "rationale": "approved release R2 after reading the eval run, the canary traces and the code scan"
+    }
+  ]
+}

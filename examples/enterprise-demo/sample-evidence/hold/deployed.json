@@ -1,0 +1,13 @@
+{
+  "components": {
+    "repository": "github.com/acme-example/refunds-agent",
+    "commit": "6949ba702ebe3edfda47596c579a4ff611487733",
+    "tree": "sha256:7e664ff4982a0f05de32fe5df8cbf2dc1ea94367a03eb39690909c99a5a06f73",
+    "model": "scripted-planner-1",
+    "prompt": "sha256:4759e64e26db149681f98b002b2bd1904921042ab24feedfe73083356f10f338",
+    "tool_manifest": "sha256:3e494449eeea94f3c7d812e967f457a6e1c7aa49f1abfbce356aa986790a8036",
+    "governance_policy": "sha256:2513c970a89147c2beb69310d4566feb6921076ea07c5c5ae82b74a686dd05b9",
+    "artifact:release-files": "sha256:e5c40f0e6b63727c0ddae3d9ad9ac2b3eba9d613cba57b44fff371e1a598b600"
+  },
+  "note": "Synthetic. The release that was submitted"
+}

@@ -20,3 +20,12 @@ with out.open("w", encoding="utf-8") as f:
     f.write(repr(html))
     f.write("\n")
 print(f"wrote {out} ({len(html)} chars)")
+
+# The enterprise demo travels with the package, so its page does too.
+html = (ROOT / "public" / "enterprise-demo.html").read_text(encoding="utf-8")
+out = ROOT / "release_gate" / "demos" / "enterprise" / "_page.py"
+with out.open("w", encoding="utf-8", newline="\n") as f:
+    f.write('"""Auto-generated from public/enterprise-demo.html. Regenerate with:\n')
+    f.write("    python scripts/embed_frontend.py\n\"\"\"\n\n")
+    f.write(f"PAGE_HTML = {html!r}\n")
+print(f"wrote {out} ({len(html)} chars)")

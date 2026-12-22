@@ -499,15 +499,21 @@ def branches_from_verification(graph: Any) -> Tuple[FailedBranch, ...]:
     A check that ran and did not pass *is* an attempt that did not work out, and
     it is already in the case — so this costs a producer nothing and makes the
     exploration record honest by default rather than by discipline.
+
+    Two checks by one verifier can fail against one claim at one time: two failed
+    cases of an eval run, say. They are two branches, so the second and later are
+    numbered within their failure point. Otherwise both would carry one id, and
+    the case would refuse the second as a duplicate.
     """
     if graph is None:
         return ()
     out: List[FailedBranch] = []
+    alike: Dict[str, int] = {}
     for attempt in getattr(graph, "attempts", ()) or ():
         if attempt.status.value != "FAILED":
             continue
         target = attempt.target
-        out.append(FailedBranch(
+        branch = FailedBranch(
             outcome=_OUTCOME_FOR_METHOD.get(attempt.method.value,
                                             BranchOutcome.TEST_FAILED),
             locus=FailureLocus(step=attempt.method.value),
@@ -518,7 +524,14 @@ def branches_from_verification(graph: Any) -> Tuple[FailedBranch, ...]:
             evidence=attempt.evidence,
             digest=attempt.target_digest,
             detail=attempt.detail[:MAX_INLINE_DETAIL],
-            occurred_at=attempt.timestamp))
+            # The time it was read is not when it failed, and in the identity
+            # it would give the same evidence a new digest every second.
+            occurred_at="" if attempt.stamped_on_arrival else attempt.timestamp)
+        seen = alike[branch.branch_id] = alike.get(branch.branch_id, 0) + 1
+        if seen > 1:
+            branch = dataclasses.replace(
+                branch, locus=dataclasses.replace(branch.locus, ordinal=seen))
+        out.append(branch)
     return tuple(out)
 
 

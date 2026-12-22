@@ -49,6 +49,11 @@ jobs:
         # and that the scanner workflow is unchanged.
         run: python examples/acceptance/run_acceptance.py --check
 
+      - name: Reproduce the enterprise demo (BLOCK, HOLD, PROMOTE, one policy)
+        # The page and the command line must reach the same admission report from
+        # the same files, and no attempt to talk the gate round may PROMOTE.
+        run: python examples/enterprise-demo/run_demo.py --check
+
       - name: Run Impact Simulator demo (safe)
         run: release-gate impact examples/governance-safe-pass.yaml
 
@@ -132,3 +137,14 @@ jobs:
           check "hold/strict decision" "$(cat rg-hold-strict/decision.env)" RELEASE_GATE_DECISION=HOLD
           python -c "import json; assert json.load(open('rg-block/admission-report.json'))['decision'] == 'BLOCK'"
           python -c "import json; assert json.load(open('rg-hold-normal/admission-report.json'))['decision'] == 'HOLD'"
+
+  enterprise-demo-windows:
+    # The demo is presented from Windows laptops, so it is checked on one.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -e .
+      - run: python examples\enterprise-demo\run_demo.py --check

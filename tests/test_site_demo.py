@@ -231,7 +231,8 @@ class TestThePaletteCannotDriftBack:
     """
 
     PAGES = ("public/index.html", "public/assurance.html", "public/demo.html",
-             "public/research.html", "public/perfect-code.html")
+             "public/research.html", "public/perfect-code.html",
+             "public/enterprise-demo.html")
 
     def test_no_page_hardcodes_white_on_an_accent_fill(self):
         """White over indigo was fine. White over gold is 1.5:1.

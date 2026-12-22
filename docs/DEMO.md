@@ -34,6 +34,12 @@ a pasted or dropped run and returns the same case. Its three samples are the
 files in `examples/assurance/` — the page and the CLI submit identical bytes, and
 a test fails if they ever diverge.
 
+**To show someone else:** the [enterprise demo](../examples/enterprise-demo/README.md)
+runs a refunds agent in a sandbox and decides its release three times, with a
+[presenter script](../examples/enterprise-demo/PRESENTER_SCRIPT.md) and an
+[integration guide](../examples/enterprise-demo/INTEGRATION.md). Start it with
+`python -m release_gate.demos.enterprise`.
+
 ---
 
 ## 1. Inputs
