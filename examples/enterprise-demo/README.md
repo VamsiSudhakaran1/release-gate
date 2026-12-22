@@ -53,7 +53,7 @@ echo %ERRORLEVEL%
 It prints `0` when every decision is reproduced. `--check` reaches each of the
 three decisions twice, in this process and through the `release-gate` command
 line in another, and requires the two admission reports to be equal. It also
-runs `deploy-check` on each, and requires seven attempts to talk the gate round
+prints each case digest, runs `deploy-check` on each, and requires seven attempts to talk the gate round
 to fail: 500 extra passing evals, R1's evals reused, no evals, no behaviour run,
 no approval, no re-test of the failure, and a fix with nothing re-run.
 
@@ -74,7 +74,8 @@ they print `1` and `1`.
 
 Runs are deterministic. The sandbox has its own clock and the planner is
 scripted, so the same version of release-gate gives the same bytes and the same
-case digest on any machine, at any time.
+case digest at any time. The digest also covers which scanner ran, so it moves
+when release-gate's own scan rules change.
 
 ## What is real, and what is not
 

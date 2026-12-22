@@ -1,0 +1,5 @@
+# Digests in this repository are of file bytes: a scan names the analyser it ran,
+# and a case names its inputs. A checkout that rewrote line endings would name
+# different ones.
+*.py text eol=lf
+examples/enterprise-demo/sample-evidence/** text eol=lf

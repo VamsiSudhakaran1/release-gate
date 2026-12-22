@@ -177,6 +177,28 @@ class TestReproducible:
         monkeypatch.setattr(release_gate, "__version__", "9.9.9")
         assert runner.sample_drift() == []
 
+    def test_a_changed_sample_is_noticed(self, tmp_path, monkeypatch):
+        import shutil
+        shutil.copytree(runner.SAMPLES, tmp_path / "s")
+        scan = tmp_path / "s" / "hold" / "evidence" / "code-scan.json"
+        scan.write_text(scan.read_text().replace('"findings": 0', '"findings": 3'))
+        (tmp_path / "s" / "block" / "release.jsonl").unlink()
+        monkeypatch.setattr(runner, "SAMPLES", tmp_path / "s")
+        assert [line.split(" ")[0] for line in runner.sample_drift()] == [
+            "sample-evidence/block/release.jsonl",
+            "sample-evidence/hold/evidence/code-scan.json"]
+
+    def test_a_checkout_keeps_the_line_endings_the_digests_were_made_from(self):
+        """Git for Windows rewrites them by default, and the case digest moved."""
+        import subprocess
+        asked = ["release_gate/agent_analysis.py",
+                 "examples/enterprise-demo/sample-evidence/hold/candidate.json"]
+        said = subprocess.run(["git", "check-attr", "eol", "--", *asked], cwd=ROOT,
+                              capture_output=True, text=True).stdout.splitlines()
+        if not said:
+            pytest.skip("not a git checkout")
+        assert [line.rsplit(": ", 1)[1] for line in said] == ["lf", "lf"]
+
     def test_what_the_page_shows_is_in_the_report(self, results):
         for result in results.values():
             report = result["report"]

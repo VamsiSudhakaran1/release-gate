@@ -38,7 +38,10 @@ from release_gate.demos.enterprise.pipeline import (  # noqa: E402
 from release_gate.demos.enterprise.sandbox import (  # noqa: E402
     Session, load_candidate, load_live_planner)
 
-EVIDENCE_ID = re.compile(rb"\bev_[0-9a-f]{16}\b")
+#: Which scanner wrote a scan row. It moves with every release and every edit to a
+#: scan rule, and neither makes a sample wrong.
+SCANNER_IDENTITY = re.compile(
+    rb'\bev_[0-9a-f]{16}\b|"(?:analyser|ruleset)_digest": "sha256:[0-9a-f]{64}"')
 SAMPLES = HERE / "sample-evidence"
 TITLES = {"block": "R1: the sandbox paid $900 on one order with no approval",
           "hold": "R2: the defect is fixed, and the approval on file is for R1",
@@ -127,7 +130,7 @@ def walk() -> int:
 
 # ── the check ────────────────────────────────────────────────────────────────
 
-def check_scenario(name: str) -> List[str]:
+def check_scenario(name: str, digests: Dict[str, str] | None = None) -> List[str]:
     """One scenario, in process and through the CLI, from the files it hands out."""
     settings, expected = SCENARIO_SETTINGS[name]
     exit_code = {"PROMOTE": 0, "HOLD": 10, "BLOCK": 1}[expected]
@@ -144,6 +147,8 @@ def check_scenario(name: str) -> List[str]:
                             f"{ran.stderr[-800:]}")
             return problems
         admission = json.loads((directory / "admission.json").read_text(encoding="utf-8"))
+        if digests is not None:
+            digests[name] = admission["case_digest"]
         if admission != result["report"]:
             problems.append(f"{name}: the CLI's admission differs from the page's")
         for which, (outcome, code) in DEPLOYMENTS.items():
@@ -173,12 +178,9 @@ def sample_drift() -> List[str]:
                 if not f.startswith("admission-from-demo") and f != "admission.json"}
         written_by = _version_in(held).encode()
         for file in sorted(set(made) | set(held)):
-            before, now = held.get(file), made.get(file)
-            if before and now and written_by != __version__.encode():
-                # A scan row's id covers the scanner's version, so it moves too.
-                before, now = (EVIDENCE_ID.sub(b"ev_", b) for b in (
-                    before.replace(written_by, __version__.encode()), now))
-            if before != now:
+            before = held.get(file, b"").replace(written_by, __version__.encode())
+            if (SCANNER_IDENTITY.sub(b"", before)
+                    != SCANNER_IDENTITY.sub(b"", made.get(file, b""))):
                 problems.append(f"sample-evidence/{name}/{file} is not what the demo "
                                 "generates; run run_demo.py --write-samples")
     return problems
@@ -193,10 +195,12 @@ def _version_in(files: Mapping[str, bytes]) -> str:
 def check() -> int:
     problems = []
     for name in SCENARIO_SETTINGS:
-        found = check_scenario(name)
+        digests: Dict[str, str] = {}
+        found = check_scenario(name, digests)
         problems += found
         print(f"  {'ok  ' if not found else 'FAIL'}  {name}: the page and the CLI agree on "
               f"{SCENARIO_SETTINGS[name][1]}, and deploy-check on each deployment")
+        print(f"        case digest {digests.get(name, 'not reached')}")
     policies = set()
     for tried, settings, expected in ATTEMPTS:
         result = view.evaluate(settings)
