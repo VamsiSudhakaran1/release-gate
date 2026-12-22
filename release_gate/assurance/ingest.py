@@ -76,7 +76,8 @@ from release_gate.assurance.signed import (
     inner_document, is_signed_envelope,
 )
 from release_gate.assurance.subject import (
-    ContentReference, DigestMethod, DigestStatus, ReferenceKind, SubjectType,
+    AssuranceSubject, ContentReference, DigestMethod, DigestStatus, ReferenceKind,
+    SubjectType,
 )
 
 __all__ = [
@@ -255,6 +256,25 @@ class Normalisation:
     #: record (the submitter describing its own release), or an audit report's
     #: provenance. None when the document says nothing about one.
     candidate: Optional[Any] = None
+    #: The digest of the input's own bytes, set by `normalise` when it hashed
+    #: them in this process. Never read from a document and never serialised:
+    #: `digest_status: OBSERVED` is a label anyone can write into a record, and
+    #: this is the fact behind it. None when nothing here hashed the input.
+    input_digest: Optional[str] = None
+
+    def observed_digest(self, subject: AssuranceSubject) -> Optional[str]:
+        """The digest this run computed over `subject`'s content, if it did.
+
+        Answers only for the input itself, held in memory: bytes too large to
+        embed cannot be hashed a second time from the record, but they were read
+        and hashed once, here, and cannot have moved since. Any other subject
+        gets None, so a digest that is only claimed stays UNVERIFIABLE.
+        """
+        if (self.input_digest is not None
+                and subject.content_reference.kind is ReferenceKind.INLINE
+                and subject.digest == self.input_digest):
+            return self.input_digest
+        return None
 
     @property
     def skipped_total(self) -> int:
@@ -2354,7 +2374,7 @@ def normalise(doc: Any, detection: Detection, *, source: str,
         records_seen=seen, records_mapped=mapped,
         records_seen_by_kind=dict(seen_by_kind), skipped=dict(skipped),
         notes=tuple(notes), refused_consequence=tuple(refused_consequence),
-        unread_values=tuple(unread_values))
+        unread_values=tuple(unread_values), input_digest=file_digest)
 
 
 def _envelope_candidate(doc: Sequence[Any], notes: List[str]) -> Optional[Any]:

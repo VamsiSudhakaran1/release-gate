@@ -355,9 +355,11 @@ interior nodes are domain-separated, odd nodes are promoted rather than
 duplicated, and the leaf count is folded into the root.
 
 **Mutation detection** is `recheck()` returning `UNCHANGED` / `MUTATED` /
-`UNVERIFIABLE`. File, directory and inline subjects are re-checkable offline;
-everything else needs a resolver or an attestation, and says so through
-`mutation_detectable: false`. A subject whose content has vanished is
+`UNVERIFIABLE`. File, directory and embedded inline subjects are re-checkable
+offline; everything else needs a resolver or an attestation, and says so through
+`mutation_detectable: false`. Inline content above 64 KB is not embedded, so it
+is one of those: the run that hashed it supplies the digest it computed
+(`Normalisation.observed_digest`), and a later reader needs the content. A subject whose content has vanished is
 `UNVERIFIABLE`, never `UNCHANGED`: "I could not tell" must not read as "fine".
 
 **Supersession** produces a new `subject_id` by construction, so no code path can

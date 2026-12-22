@@ -24,6 +24,11 @@ from release_gate.assurance.ingest import (
 )
 from release_gate.assurance.methodologies import default_registry
 from release_gate.assurance.methodology import AssessmentStatus, RequirementEffect
+from release_gate.assurance.session import AssuranceSession
+from release_gate.assurance.subject import (
+    MAX_INLINE_BYTES, AssuranceSubject, ContentReference, DigestMethod, DigestStatus,
+    ReferenceKind, SubjectType,
+)
 from release_gate.assurance.zero_config import (
     ZERO_CONFIG_RULESET_VERSION, AssuranceOutcome, ZeroConfigError, assure,
     exit_code_for, render_text,
@@ -413,6 +418,83 @@ class TestStructuralAnalysis:
         second = [f.rule_id for f in assure(refuted_file).analysis.findings]
         assert first == second == sorted(
             first, key=lambda r: (r.split("-")[1], r))
+
+
+class TestInputTooLargeToEmbed:
+    """Above 64 KB the case holds a digest and no content (RG-DRIFT-002).
+
+    A digest this run computed ties the input to the case. One that merely
+    arrived, under whatever label, does not.
+    """
+
+    PADDING = {"record_type": "evidence", "evidence_id": "ev_log", "kind": "TOOL_RESULT",
+               "producer": {"producer_id": "ci://log/1", "kind": "tool"},
+               "coverage_note": "x" * (MAX_INLINE_BYTES + 1)}
+
+    @staticmethod
+    def _unverifiable(outcome_or_analysis):
+        analysis = getattr(outcome_or_analysis, "analysis", outcome_or_analysis)
+        return "RG-DRIFT-002" in {f.rule_id for f in analysis.findings}
+
+    @staticmethod
+    def _claimed(digest, kind=ReferenceKind.INLINE):
+        """A large subject labelled as if release-gate had hashed it. It did not."""
+        return AssuranceSubject(
+            subject_type=SubjectType.GENERAL_RESULT, requested_action="ship it",
+            content_reference=ContentReference(
+                kind, "release.bin", {"byte_length": MAX_INLINE_BYTES + 1}),
+            digest=digest, digest_method=DigestMethod.SHA256_CONTENT,
+            digest_status=DigestStatus.OBSERVED)
+
+    def _composed(self, tmp_path):
+        claims = _write(tmp_path, "release.jsonl", CLEAN_ENVELOPE)
+        return assure(claims, evidence=[_write(tmp_path, "log.jsonl", [self.PADDING])])
+
+    def test_a_composed_input_hashed_in_this_run_is_tied_by_its_digest(self, tmp_path):
+        outcome = self._composed(tmp_path)
+        subject = outcome.case.subject
+        assert subject.content_reference.detail["byte_length"] > MAX_INLINE_BYTES
+        assert "inline" not in subject.content_reference.detail
+        assert subject.digest == outcome.normalisation.input_digest
+        assert not self._unverifiable(outcome)
+
+    def test_so_is_a_session_whose_records_arrived_over_a_wire(self):
+        session = AssuranceSession(source_name="release.jsonl")
+        for row in CLEAN_ENVELOPE + [self.PADDING]:
+            session.add(row)
+        outcome = session.finalize()
+        assert "inline" not in outcome.case.subject.content_reference.detail
+        assert not self._unverifiable(outcome)
+
+    @pytest.mark.parametrize("kind", [ReferenceKind.INLINE, ReferenceKind.EXTERNAL])
+    def test_a_claimed_digest_still_holds_whatever_its_label(self, kind):
+        session = AssuranceSession(source_name="release.jsonl",
+                                   subject=self._claimed("sha256:" + "b" * 64, kind))
+        for row in CLEAN_ENVELOPE + [self.PADDING]:
+            session.add(row)
+        outcome = session.finalize()
+        assert outcome.decision is Decision.HOLD
+        assert self._unverifiable(outcome)
+
+    def test_a_submission_cannot_vouch_for_a_claimed_digest(self):
+        claimed = "sha256:" + "b" * 64
+        session = AssuranceSession(source_name="release.jsonl",
+                                   subject=self._claimed(claimed))
+        for row in CLEAN_ENVELOPE + [
+                {"record_type": "artifact", "logical_id": "file:release.bin",
+                 "digest": claimed, "digest_status": "OBSERVED",
+                 "input_digest": claimed, "metadata": {"role": "assurance-input"}}]:
+            session.add(row)
+        outcome = session.finalize()
+        assert outcome.decision is Decision.HOLD
+        assert self._unverifiable(outcome)
+
+    def test_the_case_alone_does_not_carry_the_observation(self, tmp_path):
+        """Whoever re-reads the case later did not see the bytes."""
+        outcome = self._composed(tmp_path)
+        assert outcome.case.subject.mutation_detectable is False
+        assert outcome.case.check_subject().status.value == "UNVERIFIABLE"
+        assert self._unverifiable(analyse(outcome.case))
 
 
 # ── attention ────────────────────────────────────────────────────────────────

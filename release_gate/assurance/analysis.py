@@ -1445,10 +1445,15 @@ def _analyse_contradiction(claim_graph: Optional[ClaimGraph],
 # ── drift (RG-DRIFT-*) ───────────────────────────────────────────────────────
 
 def _analyse_drift(case: AssuranceCase, artifact_graph: Optional[ArtifactGraph],
-                   records: Sequence[EvidenceRecord]) -> List[Finding]:
+                   records: Sequence[EvidenceRecord],
+                   normalisation: Optional[Any] = None) -> List[Finding]:
     findings: List[Finding] = []
 
-    check = case.check_subject()
+    # The run that read the input can vouch for bytes too large to embed. A case
+    # analysed without its ingest has only the recorded digest, which is a claim.
+    observed = (normalisation.observed_digest(case.subject)
+                if normalisation is not None else None)
+    check = case.check_subject(resolver=(lambda _: observed) if observed else None)
     if check.status is MutationStatus.MUTATED:
         findings.append(Finding(
             rule_id="RG-DRIFT-001", domain=AnalysisDomain.DRIFT,
@@ -2620,7 +2625,7 @@ def analyse(case: AssuranceCase, *, normalisation: Optional[Any] = None,
     findings.extend(_analyse_assumptions(assumption_graph))
     findings.extend(_analyse_counterexamples(counterexamples, critical, standings, policy))
     findings.extend(_analyse_failed_branches(failed_branches))
-    findings.extend(_analyse_drift(case, artifact_graph, records))
+    findings.extend(_analyse_drift(case, artifact_graph, records, normalisation))
     state_binding = claim_graph.state_binding if claim_graph is not None else None
     findings.extend(_analyse_state_binding(state_binding))
 

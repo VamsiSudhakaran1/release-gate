@@ -22,6 +22,14 @@ All notable changes to release-gate will be documented in this file.
 - **Fixed: the same submission had another `case_digest` on Windows.** Evidence
   file names went into the case with backslashes there. They are now written with
   forward slashes everywhere, which changes nothing on Linux or macOS.
+- **Fixed: a submission over 64 KB always held.** This was `assure --evidence` and
+  sessions; a single file is re-read from disk. Content that large is
+  not embedded in the case, so `assure` reported that its own input could not be
+  re-checked (`RG-DRIFT-002`), although it had read and hashed those bytes in the
+  same run. That digest now ties the input to the release, and the content is
+  still not embedded. A digest that is only claimed still holds, whatever its
+  `digest_status` says. Digests of cases up to 64 KB are unchanged; those of
+  larger composed cases differ, because the finding is gone.
 
 ## [0.13.0] — 2026-10-11
 

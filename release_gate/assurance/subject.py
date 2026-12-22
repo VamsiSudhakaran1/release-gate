@@ -69,8 +69,9 @@ from release_gate.assurance.canonical import (
 SUBJECT_MODEL_VERSION = 1
 
 #: Inline content is embedded (and therefore re-verifiable offline) only below
-#: this size. Above it we keep the digest and say mutation is unverifiable
-#: rather than silently carrying a payload into every evidence pack.
+#: this size. Above it we keep the digest rather than silently carrying a
+#: payload into every evidence pack, and re-checking takes a resolver: the run
+#: that hashed the bytes, or somebody who still holds them.
 MAX_INLINE_BYTES = 64 * 1024
 
 
@@ -487,8 +488,9 @@ class AssuranceSubject:
         """Is this still the thing that was recorded?
 
         `resolver` lets a caller supply an observed digest for references this
-        module cannot reach on its own (object store, URL, git object). `items`
-        re-supplies the members of an ITEM_SET subject.
+        module cannot reach on its own (object store, URL, git object, inline
+        content that was not embedded). `items` re-supplies the members of an
+        ITEM_SET subject.
 
         Never returns UNCHANGED on a guess: anything we cannot confirm is
         UNVERIFIABLE, which is a distinct answer from "fine".
@@ -559,7 +561,7 @@ class AssuranceSubject:
         if kind is ReferenceKind.INLINE:
             payload = self.content_reference.detail.get("inline")
             if payload is None:
-                return None
+                return resolver(self) if resolver else None
             return digest_bytes(payload.encode("utf-8") if isinstance(payload, str) else payload)
 
         if kind is ReferenceKind.ITEM_SET and items is not None:

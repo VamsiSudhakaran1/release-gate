@@ -24,7 +24,8 @@ import pytest
 
 from release_gate.demos.enterprise import view, web
 from release_gate.demos.enterprise.candidate import candidate_files, write_candidate
-from release_gate.demos.enterprise.pipeline import SCENARIO_SETTINGS, SOURCES, Settings
+from release_gate.demos.enterprise.pipeline import (
+    SCENARIO_SETTINGS, SOURCES, Settings, decide, temporary_workspace)
 from release_gate.demos.enterprise.sandbox import (
     SandboxError, Session, load_candidate, load_live_planner, replay)
 
@@ -140,6 +141,13 @@ class TestTheDecisions:
         assert _claim(more)["status"] == "CONTRADICTED"
         assert [c["counterexample_id"] for c in more["counterexamples"]] == \
             [c["counterexample_id"] for c in results["block"]["counterexamples"]]
+
+    @pytest.mark.parametrize("extra", [100, 1000])
+    def test_more_passing_evals_than_a_case_embeds_still_promote(self, extra):
+        with temporary_workspace(Settings("r2", extra_evals=extra)) as workspace:
+            outcome = decide(workspace)
+        assert "inline" not in outcome.case.subject.content_reference.detail
+        assert outcome.decision.value == "PROMOTE"
 
     def test_stale_evidence_is_withheld_and_says_whose_it_is(self):
         stale = _source(view.evaluate(Settings("r2", evidence={"evals": "stale"})), "evals")

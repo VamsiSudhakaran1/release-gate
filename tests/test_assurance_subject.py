@@ -13,6 +13,7 @@ import pytest
 
 from release_gate.assurance import canonical as C
 from release_gate.assurance.subject import (
+    MAX_INLINE_BYTES,
     AssuranceSubject,
     ContentReference,
     DigestMethod,
@@ -484,6 +485,23 @@ def test_a_binary_inline_subject_does_not_promise_an_offline_recheck():
     assert s.digest is not None
     assert s.mutation_detectable is False
     assert s.recheck().status is MutationStatus.UNVERIFIABLE
+
+
+def test_large_inline_content_is_rechecked_only_by_somebody_who_saw_it():
+    s = AssuranceSubject.from_bytes(b"x" * (MAX_INLINE_BYTES + 1),
+                                    SubjectType.GENERAL_RESULT, "accept this")
+    assert s.mutation_detectable is False
+    assert s.recheck().status is MutationStatus.UNVERIFIABLE
+    assert s.recheck(resolver=lambda _s: None).status is MutationStatus.UNVERIFIABLE
+    assert s.recheck(resolver=lambda _s: s.digest).status is MutationStatus.UNCHANGED
+    assert s.recheck(resolver=lambda _s: C.digest_bytes(b"other")).status \
+        is MutationStatus.MUTATED
+
+
+def test_embedded_content_is_rehashed_whatever_a_resolver_says():
+    s = AssuranceSubject.from_text("small", SubjectType.GENERAL_RESULT, "accept this")
+    assert s.recheck(resolver=lambda _s: C.digest_bytes(b"other")).status \
+        is MutationStatus.UNCHANGED
 
 
 def test_symlinked_directories_are_recorded_not_silently_dropped(tmp_path):

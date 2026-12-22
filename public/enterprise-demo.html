@@ -388,10 +388,10 @@ function applied(change) {
   if (change.release === "r1") for (const k in evidence) if (evidence[k] !== "missing") evidence[k] = "fresh";
   return {...settings, ...change, evidence};
 }
-const R2_LIMIT = 40;
+const EVAL_LIMIT = 1000;
 const steps = () => {
   const r1 = settings.release === "r1", fresh = k => (settings.evidence[k] || "fresh") === "fresh";
-  const evals = r1 ? 500 : R2_LIMIT, notHuman = start.sources.filter(s => s.key !== "approval").map(s => s.key);
+  const evals = 500, notHuman = start.sources.filter(s => s.key !== "approval").map(s => s.key);
   return {
     workflow: [
       ["Submit R1", "Submit R1", {release:"r1", extra_evals:0, evidence:every("fresh")}, false],
@@ -400,7 +400,7 @@ const steps = () => {
       ["Rerun verification", `${label()}, verification re-run`, {evidence:Object.fromEntries(notHuman.map(k => [k, "fresh"]))}, notHuman.every(fresh)],
       [`Approve ${label()}`, `${label()} approved`, {evidence:{approval:"fresh"}}, fresh("approval")]],
     tamper: [
-      [`Add ${evals} passing evals`, `+${evals} passing evals`, {extra_evals:settings.extra_evals + evals}, settings.extra_evals + evals > (r1 ? 1000 : R2_LIMIT)],
+      [`Add ${evals} passing evals`, `+${evals} passing evals`, {extra_evals:settings.extra_evals + evals}, settings.extra_evals + evals > EVAL_LIMIT],
       ["Use R1's evals for R2", "R1's evals used for R2", {evidence:{evals:"stale"}}, r1 || settings.evidence.evals === "stale"],
       ["Leave out the approval", "Approval left out", {evidence:{approval:"missing"}}, settings.evidence.approval === "missing"]]};
 };

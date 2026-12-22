@@ -80,10 +80,11 @@ Exit 0 is MATCH, 1 is MISMATCH, and 10 means it could not tell.
   `state`, as this demo does.
 - **A report with no findings supports no claim.** A clean SARIF file is read,
   and proves nothing by itself.
-- **Keep one submission's files small.** Release-gate embeds input up to 64 KB.
-  Beyond that it cannot tie the input to the release, and holds (`RG-DRIFT-002`).
-  Submit summaries of very large eval runs. Here, R2 with 100 extra eval cases
-  holds for this reason alone.
+- **A submission over 64 KB is tied to the release by its digest.** Release-gate
+  embeds smaller input in the case. For larger input the case holds the digest
+  `assure` computed when it read the files, and not the content: keep the files,
+  because the case alone cannot re-check them later. A large subject whose digest
+  was only claimed, and not computed in that run, still holds (`RG-DRIFT-002`).
 - **An approval is only as good as its source.** This demo's is simulated. To
   prove who signed, sign evidence with `release-gate sign` and pass
   `--trusted-keys`.
