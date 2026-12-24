@@ -54,6 +54,11 @@ jobs:
         # the same files, and no attempt to talk the gate round may PROMOTE.
         run: python examples/enterprise-demo/run_demo.py --check
 
+      - name: Reproduce the agent-team demo (four agents pass, the team fails)
+        # Six decisions under one policy, each reached by the page's code and by
+        # the command line, and no report of an admitted release may be left out.
+        run: python examples/agent-team-demo/run_demo.py --check
+
       - name: Run Impact Simulator demo (safe)
         run: release-gate impact examples/governance-safe-pass.yaml
 
@@ -148,3 +153,4 @@ jobs:
           python-version: '3.14'
       - run: python -m pip install -e .
       - run: python examples\enterprise-demo\run_demo.py --check
+      - run: python examples\agent-team-demo\run_demo.py --check

@@ -1488,28 +1488,21 @@ async def fix_repo(body: FixRequest, authorization: Optional[str] = Header(defau
     return {"pr_url": pr_url, "report": report}
 
 
-# ── Enterprise demo ──────────────────────────────────────────────────────────
-# The page and its API, answered by the same function the local demo server uses
-# (release_gate/demos/enterprise/web.py). Nothing a visitor sends is executed:
-# the agent that runs is the demo's own, and it reads messages as text. Building
-# a case changes the working directory, which is safe under the same rule as
+# ── Demos ────────────────────────────────────────────────────────────────────
+# Each page and its API, answered by the same function the local demo server uses
+# (release_gate/demos/<demo>/web.py). Nothing a visitor sends is executed: the
+# agents that run are the demo's own, and they read messages as text. Building a
+# case changes the working directory, which is safe under the same rule as
 # /api/assure: async routes, no `await` between change and restore, no threads.
 
-@app.get("/enterprise-demo")
-async def _enterprise_demo_page():
-    from release_gate.demos.enterprise.web import page_html
-    return HTMLResponse(page_html())
-
-
-async def _enterprise_demo(action: str, raw: bytes, request: Request):
-    from release_gate.demos.enterprise.web import respond
-    ip = _client_ip(request)
-    if not _check_rate_limit(f"enterprise-demo:ip:{ip}", limit=300, window=3600):
+def _demo(web, action: str, raw: bytes, request: Request):
+    if not _check_rate_limit(f"enterprise-demo:ip:{_client_ip(request)}", limit=300,
+                             window=3600):
         raise HTTPException(
             status_code=429,
             detail="Demo limit reached. Run it on your machine with no limit: "
-                   "`python -m release_gate.demos.enterprise`.")
-    answer = respond(action, raw)
+                   f"`python -m {web.__package__}`.")
+    answer = web.respond(action, raw)
     headers = {"Cache-Control": "no-store"}
     if answer.filename:
         headers["Content-Disposition"] = f'attachment; filename="{answer.filename}"'
@@ -1517,14 +1510,40 @@ async def _enterprise_demo(action: str, raw: bytes, request: Request):
                     media_type=answer.content_type, headers=headers)
 
 
+@app.get("/enterprise-demo")
+async def _enterprise_demo_page():
+    from release_gate.demos.enterprise.web import page_html
+    return HTMLResponse(page_html())
+
+
 @app.get("/api/enterprise-demo/start")
 async def _enterprise_demo_start(request: Request):
-    return await _enterprise_demo("start", b"", request)
+    from release_gate.demos.enterprise import web
+    return _demo(web, "start", b"", request)
 
 
 @app.post("/api/enterprise-demo/{action}")
 async def _enterprise_demo_action(action: str, request: Request):
-    return await _enterprise_demo(action, await request.body(), request)
+    from release_gate.demos.enterprise import web
+    return _demo(web, action, await request.body(), request)
+
+
+@app.get("/agent-team-demo")
+async def _agent_team_demo_page():
+    from release_gate.demos.agent_team.web import page_html
+    return HTMLResponse(page_html())
+
+
+@app.get("/api/agent-team-demo/start")
+async def _agent_team_demo_start(request: Request):
+    from release_gate.demos.agent_team import web
+    return _demo(web, "start", b"", request)
+
+
+@app.post("/api/agent-team-demo/{action}")
+async def _agent_team_demo_action(action: str, request: Request):
+    from release_gate.demos.agent_team import web
+    return _demo(web, action, await request.body(), request)
 
 
 # ── Static frontend ──────────────────────────────────────────────────────────

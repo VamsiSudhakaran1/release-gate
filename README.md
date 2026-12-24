@@ -144,6 +144,12 @@ Nothing to install first: **[drop a run into the browser demo](https://release-g
 — it runs this same engine, and its three sample runs are the files in
 [`examples/assurance/`](examples/assurance/), byte for byte.
 
+**Shipping more than one agent?** In the [agent-team demo](examples/agent-team-demo/README.md),
+four agents each pass their tests against hidden instructions, and together they
+let a stranger's payment memo switch off the fraud screen.
+[Open it](https://release-gate.com/agent-team-demo), or run it offline with
+`python -m release_gate.demos.agent_team`.
+
 **Showing this to someone?** The [enterprise demo](examples/enterprise-demo/README.md)
 takes five minutes: a refunds agent passes its evals, pays out $900 that a person
 was meant to approve, and goes from BLOCK to HOLD to PROMOTE under one unchanged

@@ -38,7 +38,10 @@ a test fails if they ever diverge.
 runs a refunds agent in a sandbox and decides its release three times, with a
 [presenter script](../examples/enterprise-demo/PRESENTER_SCRIPT.md) and an
 [integration guide](../examples/enterprise-demo/INTEGRATION.md). Start it with
-`python -m release_gate.demos.enterprise`.
+`python -m release_gate.demos.enterprise`. For a system of several agents, the
+[agent-team demo](../examples/agent-team-demo/README.md) decides one release at
+six points, and has its own
+[presenter script](../examples/agent-team-demo/PRESENTER_SCRIPT.md).
 
 ---
 

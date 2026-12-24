@@ -4,6 +4,15 @@ All notable changes to release-gate will be documented in this file.
 
 ## [Unreleased]
 
+- **Agent-team demo.** `python -m release_gate.demos.agent_team`, and
+  `/agent-team-demo` on the site. Four AI agents each pass their tests against
+  hidden instructions, and together they let a stranger's payment memo switch
+  off a fraud screen, because the hand-off drops where the information came
+  from. The release is decided at six points under one policy: a patch that only
+  blocks the phrase, a fix checked only by its author, and a model changed by
+  its provider are all stopped. `examples/agent-team-demo/run_demo.py --check`
+  requires the page and the command line to agree.
+
 ## [0.14.0] — 2026-12-22
 
 ### 🧪 An enterprise demo, and five fixes to `assure` with real evidence

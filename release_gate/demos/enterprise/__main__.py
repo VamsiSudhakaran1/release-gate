@@ -11,19 +11,16 @@ import sys
 import webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-from release_gate.demos.enterprise.web import (
-    API_PREFIX,
-    MAX_BODY_BYTES,
-    PAGE_PATH,
-    Response,
-    page_html,
-    respond,
-)
+from release_gate.demos.enterprise import web
+from release_gate.demos.enterprise.web import MAX_BODY_BYTES, Response
 
 
 class _Handler(BaseHTTPRequestHandler):
     # One request at a time, on purpose: the engine reads a submission from the
     # process's working directory.
+
+    #: The demo being served: its page, its path and its answers.
+    demo = web
 
     def _send(self, response: Response) -> None:
         self.send_response(response.status)
@@ -38,38 +35,41 @@ class _Handler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802
         path = self.path.split("?")[0].rstrip("/")
-        if path in ("", PAGE_PATH):
+        if path in ("", self.demo.PAGE_PATH):
             self._send(Response(200, "text/html; charset=utf-8",
-                                page_html().encode("utf-8")))
-        elif path == f"{API_PREFIX}start":
-            self._send(respond("start"))
+                                self.demo.page_html().encode("utf-8")))
+        elif path == f"{self.demo.API_PREFIX}start":
+            self._send(self.demo.respond("start"))
         else:
             self._send(Response(404, "text/plain; charset=utf-8", b"Not found"))
 
     def do_POST(self) -> None:  # noqa: N802
         length = int(self.headers.get("Content-Length") or 0)
         raw = self.rfile.read(min(length, MAX_BODY_BYTES + 1))
-        action = self.path[len(API_PREFIX):] if self.path.startswith(API_PREFIX) else ""
-        self._send(respond(action, raw))
+        prefix = self.demo.API_PREFIX
+        action = self.path[len(prefix):] if self.path.startswith(prefix) else ""
+        self._send(self.demo.respond(action, raw))
 
     def log_message(self, *_args: object) -> None:
         pass
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="python -m release_gate.demos.enterprise",
-                                     description="Run the enterprise demo on this machine.")
+def main(argv: list[str] | None = None, *, handler: type[_Handler] = _Handler,
+         name: str = "enterprise") -> int:
+    title = name.replace("_", " ")
+    parser = argparse.ArgumentParser(prog=f"python -m release_gate.demos.{name}",
+                                     description=f"Run the {title} demo on this machine.")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true",
                         help="do not open a browser window")
     args = parser.parse_args(argv)
     try:
-        server = HTTPServer(("127.0.0.1", args.port), _Handler)
+        server = HTTPServer(("127.0.0.1", args.port), handler)
     except OSError as exc:
         print(f"Could not listen on port {args.port}: {exc}. Try --port 8790.")
         return 1
-    url = f"http://127.0.0.1:{server.server_port}{PAGE_PATH}"
-    print(f"Enterprise demo: {url}\nPress Ctrl+C to stop.", flush=True)
+    url = f"http://127.0.0.1:{server.server_port}{handler.demo.PAGE_PATH}"
+    print(f"{title.capitalize()} demo: {url}\nPress Ctrl+C to stop.", flush=True)
     if not args.no_browser:
         webbrowser.open(url)
     try:
