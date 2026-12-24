@@ -2,7 +2,7 @@
   "schema": "release-gate.loop-verify/1",
   "producer": {
     "id": "release-gate/loop-verifier",
-    "version": "0.14.0"
+    "version": "0.15.0"
   },
   "state": {
     "commit": "6949ba702ebe3edfda47596c579a4ff611487733",

@@ -50,8 +50,8 @@
     "state_hash": "sha256:44e4b28c9705b6c96c19174707229fefa593727e5571c3f67589b29d35ba7720",
     "state_hash_basis": "digest of the candidate's components (candidate.py)"
   },
-  "case_digest": "sha256:2f8a6a7d30bfe1331d8f81c9694a7ab9206bd658a60f75a3662fd81d6e433633",
-  "case_id": "case_b29c248eeaed01a4",
+  "case_digest": "sha256:7524e958c7962dcdc94f0293dd690187b092769ca08411ea50fca8481aaf22a4",
+  "case_id": "case_ca3dcd69fabb1527",
   "contradictions": [
     {
       "claims": [
@@ -378,7 +378,7 @@
           "TEST_RESULT": 2
         },
         "label": "Release-Gate trace and loop verifier",
-        "producer": "release-gate/loop-verifier@0.14.0",
+        "producer": "release-gate/loop-verifier@0.15.0",
         "records": 3,
         "sources": [
           "release.jsonl#evidence/trace-check.json"
@@ -391,7 +391,7 @@
           "STATIC_FINDING": 1
         },
         "label": "Release-Gate Static",
-        "producer": "release-gate/static@0.14.0",
+        "producer": "release-gate/static@0.15.0",
         "records": 9,
         "sources": [
           "release.jsonl"

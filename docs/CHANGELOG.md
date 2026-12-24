@@ -4,6 +4,12 @@ All notable changes to release-gate will be documented in this file.
 
 ## [Unreleased]
 
+## [0.15.0] — 2026-12-24
+
+### 🧪 An agent-team demo
+
+The engine is unchanged from 0.14.0.
+
 - **Agent-team demo.** `python -m release_gate.demos.agent_team`, and
   `/agent-team-demo` on the site. Four AI agents each pass their tests against
   hidden instructions, and together they let a stranger's payment memo switch
